@@ -1,0 +1,187 @@
+package edu.purdue.cs536.sgstream.phone;
+
+import android.media.MediaCodec;
+import android.media.MediaFormat;
+import android.os.Build;
+import android.util.Log;
+import android.view.Surface;
+
+import java.nio.ByteBuffer;
+import java.util.Arrays;
+import java.util.List;
+import java.util.concurrent.ArrayBlockingQueue;
+import java.util.concurrent.TimeUnit;
+
+import edu.purdue.cs536.sgstream.protocol.Packet;
+import edu.purdue.cs536.sgstream.protocol.Protocol;
+import edu.purdue.cs536.sgstream.protocol.RateMeter;
+import edu.purdue.cs536.sgstream.protocol.StreamInfo;
+
+/**
+ * Decodes the relayed H.264 stream onto the phone's screen. A single thread owns the
+ * MediaCodec; the surface, stream info and parameter sets are handed over through volatile
+ * fields and a generation counter, and the thread (re)creates the codec whenever they change.
+ * Frames are rendered as soon as they are decoded (no buffering) to keep latency low.
+ */
+final class VideoDecoder {
+    private static final String TAG = "SGS.VideoDecoder";
+    private static final String MIME = MediaFormat.MIMETYPE_VIDEO_AVC;
+
+    interface Listener {
+        /** The decoder needs a key frame to (re)start. */
+        void onNeedKeyFrame();
+    }
+
+    private final Listener listener;
+    private final ArrayBlockingQueue<Packet> frames = new ArrayBlockingQueue<>(30);
+    private final RateMeter renderMeter = new RateMeter();
+
+    private volatile Surface surface;
+    private volatile StreamInfo info;
+    private volatile byte[] csd;
+    private volatile int generation;
+    private volatile boolean running;
+    private Thread thread;
+
+    VideoDecoder(Listener listener) {
+        this.listener = listener;
+    }
+
+    void start() {
+        running = true;
+        thread = new Thread(this::loop, "decoder");
+        thread.start();
+    }
+
+    void stop() {
+        running = false;
+        if (thread != null) {
+            thread.interrupt();
+            try {
+                thread.join(1000);
+            } catch (InterruptedException ignored) {
+            }
+        }
+    }
+
+    void setSurface(Surface s) {
+        surface = s;
+        generation++;
+    }
+
+    void setStreamInfo(StreamInfo i) {
+        StreamInfo old = info;
+        if (old != null && old.width == i.width && old.height == i.height) return;
+        info = i;
+        generation++;
+    }
+
+    void setConfig(byte[] c) {
+        if (Arrays.equals(c, csd)) return; // same parameter sets: keep the running decoder
+        csd = c;
+        generation++;
+    }
+
+    void submit(Packet frame) {
+        if (!frames.offer(frame)) {
+            // Decoder fell behind; start over from the next key frame.
+            frames.clear();
+            generation++;
+        }
+    }
+
+    RateMeter.Rate sampleRendered() {
+        return renderMeter.sample();
+    }
+
+    private void loop() {
+        MediaCodec codec = null;
+        int applied = -1;
+        boolean needKeyFrame = true;
+        MediaCodec.BufferInfo outInfo = new MediaCodec.BufferInfo();
+        while (running) {
+            int gen = generation;
+            if (gen != applied) {
+                applied = gen;
+                release(codec);
+                codec = null;
+                if (surface != null && surface.isValid() && info != null && csd != null) {
+                    try {
+                        codec = create(surface, info, csd);
+                        needKeyFrame = true;
+                        listener.onNeedKeyFrame();
+                    } catch (Exception e) {
+                        Log.e(TAG, "decoder setup failed", e);
+                        sleep(500);
+                        applied = -1; // retry
+                    }
+                }
+            }
+            Packet p;
+            try {
+                p = frames.poll(10, TimeUnit.MILLISECONDS);
+            } catch (InterruptedException e) {
+                break;
+            }
+            if (codec == null) continue;
+            try {
+                if (p != null && !(needKeyFrame && !p.isKeyFrame())) {
+                    needKeyFrame = false;
+                    int in = codec.dequeueInputBuffer(20_000);
+                    if (in >= 0) {
+                        ByteBuffer buf = codec.getInputBuffer(in);
+                        buf.clear();
+                        buf.put(p.payload);
+                        codec.queueInputBuffer(in, 0, p.payload.length, p.ptsUs, 0);
+                    } else {
+                        needKeyFrame = true; // dropped input; resync to avoid artifacts
+                    }
+                }
+                int out;
+                while ((out = codec.dequeueOutputBuffer(outInfo, 0)) >= 0) {
+                    codec.releaseOutputBuffer(out, true);
+                    renderMeter.add(outInfo.size);
+                }
+            } catch (IllegalStateException e) {
+                Log.w(TAG, "decoder error, recreating", e);
+                applied = -1;
+                sleep(200);
+            }
+        }
+        release(codec);
+    }
+
+    private static MediaCodec create(Surface surface, StreamInfo info, byte[] csd) throws Exception {
+        MediaFormat format = MediaFormat.createVideoFormat(MIME, info.width, info.height);
+        List<byte[]> units = Protocol.splitAnnexB(csd);
+        for (byte[] unit : units) {
+            int type = Protocol.nalType(unit);
+            if (type == Protocol.NAL_SPS) format.setByteBuffer("csd-0", ByteBuffer.wrap(unit));
+            if (type == Protocol.NAL_PPS) format.setByteBuffer("csd-1", ByteBuffer.wrap(unit));
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            format.setInteger(MediaFormat.KEY_LOW_LATENCY, 1);
+        }
+        MediaCodec codec = MediaCodec.createDecoderByType(MIME);
+        codec.configure(format, surface, null, 0);
+        codec.start();
+        Log.i(TAG, "decoder " + codec.getName() + " for " + info);
+        return codec;
+    }
+
+    private static void release(MediaCodec codec) {
+        if (codec == null) return;
+        try {
+            codec.stop();
+        } catch (Exception ignored) {
+        }
+        codec.release();
+    }
+
+    private static void sleep(long ms) {
+        try {
+            Thread.sleep(ms);
+        } catch (InterruptedException ignored) {
+        }
+    }
+}
