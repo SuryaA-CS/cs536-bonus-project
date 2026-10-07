@@ -8,12 +8,10 @@ import android.view.Surface;
 
 import java.nio.ByteBuffer;
 import java.util.Arrays;
-import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.TimeUnit;
 
 import edu.purdue.cs536.sgstream.protocol.Packet;
-import edu.purdue.cs536.sgstream.protocol.Protocol;
 import edu.purdue.cs536.sgstream.protocol.RateMeter;
 import edu.purdue.cs536.sgstream.protocol.StreamInfo;
 
@@ -25,7 +23,6 @@ import edu.purdue.cs536.sgstream.protocol.StreamInfo;
  */
 final class VideoDecoder {
     private static final String TAG = "SGS.VideoDecoder";
-    private static final String MIME = MediaFormat.MIMETYPE_VIDEO_AVC;
 
     interface Listener {
         /** The decoder needs a key frame to (re)start. */
@@ -152,17 +149,11 @@ final class VideoDecoder {
     }
 
     private static MediaCodec create(Surface surface, StreamInfo info, byte[] csd) throws Exception {
-        MediaFormat format = MediaFormat.createVideoFormat(MIME, info.width, info.height);
-        List<byte[]> units = Protocol.splitAnnexB(csd);
-        for (byte[] unit : units) {
-            int type = Protocol.nalType(unit);
-            if (type == Protocol.NAL_SPS) format.setByteBuffer("csd-0", ByteBuffer.wrap(unit));
-            if (type == Protocol.NAL_PPS) format.setByteBuffer("csd-1", ByteBuffer.wrap(unit));
-        }
+        MediaFormat format = AvcFormats.create(info, csd);
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             format.setInteger(MediaFormat.KEY_LOW_LATENCY, 1);
         }
-        MediaCodec codec = MediaCodec.createDecoderByType(MIME);
+        MediaCodec codec = MediaCodec.createDecoderByType(AvcFormats.MIME);
         codec.configure(format, surface, null, 0);
         codec.start();
         Log.i(TAG, "decoder " + codec.getName() + " for " + info);

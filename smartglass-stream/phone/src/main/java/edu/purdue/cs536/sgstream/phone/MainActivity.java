@@ -12,8 +12,10 @@ import android.view.Gravity;
 import android.view.SurfaceHolder;
 import android.view.SurfaceView;
 import android.view.WindowManager;
+import android.widget.Button;
 import android.widget.FrameLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import java.io.IOException;
 import java.util.Locale;
@@ -25,18 +27,24 @@ import edu.purdue.cs536.sgstream.protocol.StreamInfo;
 
 /**
  * Phone UI: the live video from the glasses (letterboxed to its aspect ratio) with a stats
- * overlay. The relay server lives as long as this activity.
+ * overlay and a button to record up to one minute of the stream. The relay server lives as
+ * long as this activity.
  */
 public class MainActivity extends Activity implements RelayServer.Listener, SurfaceHolder.Callback {
     private static final String TAG = "SGS.PhoneActivity";
+    /** Stop even if the stream stalls and the recording never reaches 60 s of video. */
+    private static final long RECORD_WALL_LIMIT_MS = StreamRecorder.MAX_DURATION_US / 1000 + 5000;
 
     private final Handler ui = new Handler(Looper.getMainLooper());
     private FrameLayout root;
     private SurfaceView video;
     private TextView overlay;
     private TextView waiting;
+    private Button recordButton;
     private RelayServer relay;
     private VideoDecoder decoder;
+    private StreamRecorder recorder;
+    private long recordStartedMs;
     private String startError;
 
     @Override
@@ -49,6 +57,7 @@ public class MainActivity extends Activity implements RelayServer.Listener, Surf
             if (relay != null) relay.requestKeyFrame();
         });
         decoder.start();
+        recorder = new StreamRecorder(this, this::onRecordingFinished);
         relay = new RelayServer(this);
         try {
             relay.start();
@@ -63,6 +72,7 @@ public class MainActivity extends Activity implements RelayServer.Listener, Surf
     @Override
     protected void onDestroy() {
         ui.removeCallbacks(ticker);
+        recorder.stop(); // saves a partial recording
         relay.stop();
         decoder.stop();
         super.onDestroy();
@@ -94,13 +104,27 @@ public class MainActivity extends Activity implements RelayServer.Listener, Surf
                 FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
                 Gravity.TOP | Gravity.START));
 
-        int pad = (int) (8 * getResources().getDisplayMetrics().density);
+        float density = getResources().getDisplayMetrics().density;
+        int pad = (int) (8 * density);
         overlay.setPadding(pad, pad, pad, pad);
+
+        recordButton = new Button(this);
+        recordButton.setAllCaps(false);
+        recordButton.setTextSize(TypedValue.COMPLEX_UNIT_SP, 16);
+        recordButton.setOnClickListener(v -> toggleRecording());
+        root.addView(recordButton, new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT,
+                Gravity.BOTTOM | Gravity.CENTER_HORIZONTAL));
+        updateRecordButton();
+
         root.setOnApplyWindowInsetsListener((v, insets) -> {
             FrameLayout.LayoutParams lp = (FrameLayout.LayoutParams) overlay.getLayoutParams();
             lp.setMargins(insets.getSystemWindowInsetLeft(), insets.getSystemWindowInsetTop(),
                     insets.getSystemWindowInsetRight(), 0);
             overlay.setLayoutParams(lp);
+            FrameLayout.LayoutParams blp = (FrameLayout.LayoutParams) recordButton.getLayoutParams();
+            blp.bottomMargin = insets.getSystemWindowInsetBottom() + (int) (24 * density);
+            recordButton.setLayoutParams(blp);
             return insets;
         });
         root.addOnLayoutChangeListener((v, l, t, r, b, ol, ot, or, ob) -> {
@@ -130,10 +154,55 @@ public class MainActivity extends Activity implements RelayServer.Listener, Surf
         }
     }
 
+    // ---- recording ----
+
+    private void toggleRecording() {
+        if (recorder.isActive()) {
+            recorder.stop();
+        } else {
+            StreamInfo info = relay.streamInfo();
+            Packet config = relay.config();
+            if (relay.glassAddress() == null || info == null || config == null) {
+                Toast.makeText(this, "No stream from the glasses yet", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            recordStartedMs = System.currentTimeMillis();
+            recorder.start(info, config.payload);
+            relay.requestKeyFrame(); // the recording starts at the next key frame
+        }
+        updateRecordButton();
+    }
+
+    /** Called on the recorder thread when a recording ends (time limit, Stop, or disconnect). */
+    private void onRecordingFinished(String savedAs, String error, double seconds) {
+        ui.post(() -> {
+            updateRecordButton();
+            String msg = savedAs != null
+                    ? String.format(Locale.US, "Saved %.0f s video to %s", seconds, savedAs)
+                    : "Recording failed: " + error;
+            Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+        });
+    }
+
+    private void updateRecordButton() {
+        if (recorder != null && recorder.isActive()) {
+            recordButton.setText(String.format(Locale.US, "\u25A0  Stop recording  %d / %d s",
+                    (int) recorder.recordedSeconds(), StreamRecorder.MAX_DURATION_US / 1_000_000));
+            recordButton.setTextColor(Color.RED);
+        } else {
+            recordButton.setText("\u25CF  Record 1 min");
+            recordButton.setTextColor(Color.BLACK);
+        }
+        recordButton.setEnabled(relay != null && relay.glassAddress() != null && relay.config() != null
+                || recorder != null && recorder.isActive());
+    }
+
     // ---- RelayServer.Listener (background threads) ----
 
     @Override
     public void onStreamInfo(StreamInfo info) {
+        // The stream's size may have changed; end the recording rather than mix formats.
+        recorder.stop();
         decoder.setStreamInfo(info);
         ui.post(this::fitVideo);
     }
@@ -146,10 +215,12 @@ public class MainActivity extends Activity implements RelayServer.Listener, Surf
     @Override
     public void onFrame(Packet frame) {
         decoder.submit(frame);
+        recorder.onFrame(frame);
     }
 
     @Override
     public void onGlassesChanged(String address) {
+        if (address == null) recorder.stop(); // glasses gone: save what we have
         ui.post(() -> waiting.setText(address == null
                 ? "Waiting for the smart glasses..." : "Glasses connected, waiting for video..."));
     }
@@ -204,5 +275,9 @@ public class MainActivity extends Activity implements RelayServer.Listener, Surf
                 .append(Protocol.LAPTOP_FRAMED_PORT).append(" framed)");
         overlay.setText(sb);
         waiting.setVisibility(shown.perSecond > 0 ? TextView.GONE : TextView.VISIBLE);
+        if (recorder.isActive() && System.currentTimeMillis() - recordStartedMs > RECORD_WALL_LIMIT_MS) {
+            recorder.stop();
+        }
+        updateRecordButton();
     }
 }

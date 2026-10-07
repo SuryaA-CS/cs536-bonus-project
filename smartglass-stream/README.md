@@ -26,7 +26,7 @@ shown on the phone's screen, and relayed to a **laptop** for display and measure
 | Path | What it is |
 |---|---|
 | `glass/` | Glasses app (sender): camera → encoder → TCP. `minSdk 28` (the Air2 runs Android 9). |
-| `phone/` | Phone app (receiver/relay): decodes to the screen, relays to laptop viewers. |
+| `phone/` | Phone app (receiver/relay): decodes to the screen, relays to laptop viewers, records 1-minute clips. |
 | `protocol/` | Plain-Java wire protocol shared by both apps, with unit tests. |
 | `laptop/view.sh` | Plays the stream with `ffplay` (lowest latency). |
 | `laptop/sgstream_client.py` | Stats + per-frame CSV traces (+ optional playback/recording). Python stdlib only. |
@@ -83,6 +83,19 @@ laptop/view.sh 10.118.99.168            # ffplay over the hotspot (phone IP from
 python3 laptop/sgstream_client.py --play             # ffplay + live stats + trace in traces/
 python3 laptop/sgstream_client.py --duration 90      # 90 s measurement run, trace only
 ```
+
+### Recording on the phone
+
+Tap **● Record 1 min** at the bottom of the phone app. The button turns into a red
+**■ Stop recording N / 60 s** counter. Recording ends automatically after 60 s of video, or earlier if
+you tap it again or the glasses disconnect. The MP4 is then saved to **Download/SmartGlass/**
+(`glasses-<date>-<time>.mp4`, visible in the Files app), and a toast shows where.
+
+The encoded H.264 frames are written into the MP4 as they are, with no re-encoding, so recording keeps the
+original quality and doesn't slow down the live view or the laptop relay. A 60 s clip at the
+default settings is about 15 MB. On Android 9 phones, recordings go to the app's own folder
+(`Android/data/edu.purdue.cs536.sgstream.phone/files/Movies/`) instead, since the shared Download
+folder needs a storage permission there.
 
 Stop everything with `scripts/stop.sh`. Re-run `scripts/deploy.sh --no-build` to restart without
 rebuilding.

@@ -19,6 +19,8 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.atomic.AtomicLong;
 
 import edu.purdue.cs536.sgstream.protocol.Packet;
@@ -50,6 +52,12 @@ final class RelayServer {
     private final RateMeter ingestMeter = new RateMeter();
     private final AtomicLong framesIn = new AtomicLong();
     private final AtomicLong seqGaps = new AtomicLong();
+    /** Socket writes requested from other threads (incl. the UI thread) happen here. */
+    private final ExecutorService control = Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "control");
+        t.setDaemon(true);
+        return t;
+    });
 
     private volatile boolean running;
     private volatile Socket glassSocket;
@@ -80,6 +88,7 @@ final class RelayServer {
         closeQuietly(glassSocket);
         for (ClientSession c : clients) c.close();
         clients.clear();
+        control.shutdownNow();
     }
 
     // ---- state for the UI and for clients ----
@@ -104,9 +113,12 @@ final class RelayServer {
         clients.remove(c);
     }
 
-    /** Asks the glasses for a key frame so a newly started viewer can begin decoding at once. */
+    /**
+     * Asks the glasses for a key frame so a newly started viewer can begin decoding at once.
+     * Safe to call from any thread, including the UI thread (the write happens in background).
+     */
     void requestKeyFrame() {
-        sendControl(Protocol.CTRL_REQUEST_KEYFRAME);
+        if (running) control.execute(() -> sendControl(Protocol.CTRL_REQUEST_KEYFRAME));
     }
 
     // ---- glasses side ----
