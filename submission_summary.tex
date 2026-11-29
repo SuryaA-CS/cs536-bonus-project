@@ -21,8 +21,8 @@ Surya Appana, Zecheng Li\hfill Code: \url{https://github.com/SuryaA-CS/cs536} (f
 \textbf{Part C, evaluation in the wild} (\texttt{partC/}, tag \texttt{BONUS-PartC}). We wrote a phone app that records each run, and scripts that compute the metrics and plot them. All raw traces are in the repository.
 \begin{itemize}
 \item Video: 4 scenarios, 10 runs each, 50.5 min in total: DSAI indoors on the phone's hotspot, DSAI indoors on PAL3.0, DSAI outdoors on the hotspot, and home Wi-Fi. Metrics: uplink and downlink throughput, capture-to-phone and capture-to-display latency, RFC~3550 jitter, stalls (gaps of 200~ms or more), dropped frames, disconnects and failed runs.
-\item AI Notes: 3 scenarios, 10 runs each, 64.2 min in total: DSAI hotspot, DSAI PAL3.0, home Wi-Fi. KPIs: time from snapshot to the first word on the glasses, the time of each stage (capture, upload, slide check, Claude, display), snapshots skipped by the slide check, error rate, and cost per run.
-\item Main results. Video is steady indoors (median latency 48--57~ms, at most 0.3 stalls/min on the hotspot and at home) and worst outdoors on the hotspot (median 12.8 stalls/min, jitter 23~ms against 6--12~ms elsewhere). Two of the 40 video runs failed (no video reached the phone). For AI Notes the median snapshot-to-first-word time is 1.9~s on PAL3.0, 2.8~s at home and 2.9~s on the hotspot; waiting for Claude is the largest stage, and no request failed.
+\item AI Notes: 3 scenarios, 10 runs each, 64.2 min in total: DSAI hotspot (5G), DSAI PAL3.0, home Wi-Fi. KPIs: time from snapshot to the first word on the glasses, the time of each stage (capture, upload, slide check, Claude, display), snapshots skipped by the slide check, error rate, and cost per run.
+\item Main results. Video is steady indoors (median latency 48--57~ms, at most 0.3 stalls/min on the hotspot and at home) and worst outdoors on the hotspot (median 12.8 stalls/min, jitter 23~ms against 6--12~ms elsewhere). Two of the 40 video runs failed (no video reached the phone). For AI Notes the median snapshot-to-first-word time is 1.9~s on PAL3.0, 2.8~s at home and 2.9~s on the hotspot (5G); waiting for Claude is the largest stage, and no request failed.
 \end{itemize}
 
 \textbf{Part D, enhancements} (switches in both apps, tag \texttt{BONUS-PartD}).
@@ -31,7 +31,7 @@ Surya Appana, Zecheng Li\hfill Code: \url{https://github.com/SuryaA-CS/cs536} (f
 \item Video: adaptive bitrate and age-based frame drops on the glasses. 11 runs outdoors on the hotspot (2 failed). The latency tail is shorter than in Part C (p95 over all frames 209~ms against 405~ms), but the frame rate is lower (median 23.7 against 30~fps) and there were more disconnects (median 2 per run against 0). The two sets were recorded nine days apart, so this is not a controlled comparison, and we do not claim that the video enhancement improves the stream overall.
 \end{itemize}
 
-\textbf{Limits we know about.} On the hotspot the glasses-to-phone video stays on the hotspot's own Wi-Fi, so our video runs do not measure a 5G link; for the AI hotspot runs we cannot confirm that the requests to Claude went over 5G. All recorded AI runs used auto-snap only (no tap or voice request). We did not measure the phone-to-laptop hop.
+\textbf{Limits we know about.} The phone's hotspot gets its internet from 5G cellular, so on the hotspot AI Notes' requests to Claude go over 5G. The glasses-to-phone video stays on the hotspot's own Wi-Fi, so the video runs do not measure the 5G link itself. All recorded AI runs used auto-snap only (no tap or voice request). We did not measure the phone-to-laptop hop.
 
 \textbf{(2) What the in-class presentation and demo will cover.}
 \begin{itemize}

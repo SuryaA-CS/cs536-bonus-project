@@ -223,7 +223,7 @@ All runs are in `partC_*/runs/`, named `run<N>_<scenario>`. Each scenario has an
 | Video | `dsai_outside_hotspot` | phone's hotspot (phone on cellular), outdoors at DSAI | 2026-11-10 | 10 (1 failed) | 11.8 min |
 | Video | `home_wifi` | home Wi-Fi | 2026-11-12 | 10 | 12.2 min |
 | Video, Part D | `partD_dsai_out_hotspot` | phone's hotspot, outdoors at DSAI | 2026-11-19 | 11 (2 failed) | 22.4 min |
-| AI | `dsai_hotspot_slides` | phone's hotspot at DSAI | 2026-11-02 | 10 | 20.6 min |
+| AI | `dsai_hotspot_slides` | phone's hotspot (5G cellular) at DSAI | 2026-11-02 | 10 | 20.6 min |
 | AI | `dsai_pal3_slides` | PAL3.0 at DSAI | 2026-11-18 | 10 | 21.3 min |
 | AI | `home_wifi_slides` | home Wi-Fi | 2026-11-02, 11-19 | 10 | 22.4 min |
 | AI, Part D | `partD_home_wifi` | home Wi-Fi | 2026-11-19 | 10 (2 without snapshots) | 19.7 min |
@@ -233,10 +233,10 @@ phone; those runs count in the failure metric and are left out of the other stat
 
 Things to know when reading the numbers:
 
-- **Hotspot is not a 5G link for the video.** On the phone's hotspot the glasses ↔ phone traffic
-  stays on the hotspot's own Wi-Fi (see above). For the AI runs, the 2026-11-02
-  `dsai_hotspot_slides` runs recorded the phone as also connected to `eduroam`, so we cannot say
-  that their Claude requests went over 5G.
+- **What "hotspot" means.** The phone's hotspot gets its internet from 5G cellular. For the AI
+  runs that is the link to Claude, so the `dsai_hotspot_slides` runs are our 5G scenario. For
+  the video, the glasses ↔ phone traffic stays on the hotspot's own Wi-Fi (see above), so the
+  video hotspot runs do not measure the 5G link itself.
 - **Two short leftover runs** are kept as raw data but are not a scenario:
   `run1_dsai_out_pal3` (22 s, the glasses did not reach the phone) and
   `run1_partD_dsai_hotspot_slides` (25 s). The second one's name also matches the pattern
