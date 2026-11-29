@@ -1,0 +1,28 @@
+metric,unit,Part C (baseline) median,Part D (all switches on) median,Part C (baseline) mean,Part D (all switches on) mean,Part C (baseline) p95,Part D (all switches on) p95,Part C (baseline) n,Part D (all switches on) n
+Runs,count,10,10,,,,,10,10
+Snapshots + voice requests,count,214,183,,,,,10,10
+Snapshot → first word on the glasses (manual + auto) (all snaps),ms,2828.0,1968.0,2592.0,1956.2763,3422.6,2424.75,89,76
+Manual snapshot → first word (all snaps),ms,,,,,,,0,0
+Auto snapshot → first word (all snaps),ms,2828.0,1968.0,2592.0,1956.2763,3422.6,2424.75,89,76
+Recording end → first word (voice requests) (all snaps),ms,,,,,,,0,0
+Stage: capture (trigger → photo) (all snaps),ms,186.0,192.0,187.9906,190.4396,206.0,206.95,212,182
+Stage: compress on the glasses (Part D) (all snaps),ms,,53.0,,56.2376,,70.0,0,181
+Stage: upload to the phone (all snaps),ms,244.75,90.5,267.4587,95.1326,456.8625,172.5,212,181
+Stage: slide check (OCR) (all snaps),ms,265.5,249.0,269.8066,247.0166,360.7,321.0,212,181
+Stage: transcription (recording end → words) (all snaps),ms,,,,,,,0,0
+Stage: Claude (incl. queue) → first text (all snaps),ms,1127.0,1253.0,1241.4944,1226.3553,2251.8,1580.25,89,76
+Stage: phone → first word on glasses (all snaps),ms,504.5,118.5,616.9354,126.7664,1539.9,227.125,89,76
+Snapshot → first word (median per run),ms,2864.5,1979.75,2617.65,1935.0625,3049.25,2065.05,10,8
+Snapshot → first word (p95 per run),ms,3202.9,2306.9,3428.575,2280.6625,4787.58,2500.945,10,8
+Recording end → first word (median per run),ms,,,,,,,0,0
+Claude time to first token (median per run),ms,924.5,1339.5,976.95,1321.3125,1193.95,1484.1,10,8
+Upload glasses → phone (median per run),ms,274.625,86.25,247.2,89.4062,320.8375,108.1125,10,8
+Photo size as uploaded (median per run; Part D compress),KB,101.5901,34.0415,104.3228,33.9542,117.0653,35.4526,10,8
+Compress on the glasses (median per run; Part D),ms,,52.0,,54.875,,61.975,0,8
+Phone → first word on glasses (median per run),ms,861.5,112.75,714.0,113.2188,1261.3125,153.975,10,8
+Snaps per run,count,21.0,22.0,21.4,18.3,24.1,27.55,10,10
+Snaps skipped by the slide check,count,12.0,11.5,12.3,10.5,16.1,17.65,10,10
+Failed snaps / voice requests,count,0.0,0.0,0.0,0.0,0.0,0.0,10,10
+Error rate (of snaps sent to Claude),fraction,0.0,0.0,0.0,0.0,0.0,0.0,10,8
+Claude cost per run,USD,0.2128,0.0662,0.2252,0.0563,0.3132,0.0785,10,10
+Photos uploaded per Claude request (median per run),KB,732.5,47.0,806.3571,47.0,1169.5,48.95,7,8

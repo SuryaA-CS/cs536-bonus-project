@@ -1,5 +1,16 @@
 # CS 536 Bonus Project: Smart-Glass Applications
 
+**Team:** Surya Appana, Zecheng Li
+
+| Part | Where | Git tag |
+|---|---|---|
+| **A** Live streaming | [`smartglass-stream/`](smartglass-stream/README.md) | `BONUS-PartA` |
+| **B** AI application | [`ai-application/`](ai-application/README.md) | `BONUS-PartB` |
+| **C** Evaluation in the wild | [`partC/`](partC/README.md): the evaluation app, the trace-processing and plotting scripts, the raw traces of every run and the figures. This is the folder the handout calls "Bonus-PartC". | `BONUS-PartC` |
+| **D** Enhancements | Switches inside the two apps: Adaptive Bitrate and Age-Based Drops in [`smartglass-stream/`](smartglass-stream/README.md#part-d-adaptive-bitrate-and-age-based-drops); model, Message threads, Compress and Smooth text in [`ai-application/`](ai-application/README.md#part-d-model-message-threads-compress-and-smooth-text). The code is marked `BONUS-PartD` in comments; the runs and figures are in `partC/` (names containing `partD`). | `BONUS-PartD` |
+
+The one-page submission summary is [`submission_summary.pdf`](submission_summary.pdf).
+
 How to set up and run the two apps on an **INMO Air2** smart glass with an **Android phone** and a
 **laptop**:
 

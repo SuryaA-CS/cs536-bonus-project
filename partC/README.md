@@ -210,3 +210,42 @@ phone's hotspot there; if SA-ZL Video Stream or SA-ZL AI Notes connects to the g
 On the phone's hotspot the glasses ↔ phone traffic stays on the hotspot's local Wi-Fi: 5G carries
 only the phone's internet traffic. That matters for the AI application (the Claude calls) but
 not for video streaming, so a "5G" video run measures the phone's hotspot as a Wi-Fi network.
+
+## The recorded runs
+
+All runs are in `partC_*/runs/`, named `run<N>_<scenario>`. Each scenario has an
+`analysis/aggregate_<scenario>/` folder, and the scenarios are compared in `analysis/compare_*/`.
+
+| App | Scenario (run name) | Network | Date | Runs | Recorded time |
+|---|---|---|---|---|---|
+| Video | `dsai_hotspot_inside` | phone's hotspot, indoors at DSAI | 2026-11-03 | 10 | 11.2 min |
+| Video | `dsai_inside_pal3` | PAL3.0, indoors at DSAI | 2026-11-18 | 10 (1 failed) | 15.4 min |
+| Video | `dsai_outside_hotspot` | phone's hotspot (phone on cellular), outdoors at DSAI | 2026-11-10 | 10 (1 failed) | 11.8 min |
+| Video | `home_wifi` | home Wi-Fi | 2026-11-12 | 10 | 12.2 min |
+| Video, Part D | `partD_dsai_out_hotspot` | phone's hotspot, outdoors at DSAI | 2026-11-19 | 11 (2 failed) | 22.4 min |
+| AI | `dsai_hotspot_slides` | phone's hotspot at DSAI | 2026-11-02 | 10 | 20.6 min |
+| AI | `dsai_pal3_slides` | PAL3.0 at DSAI | 2026-11-18 | 10 | 21.3 min |
+| AI | `home_wifi_slides` | home Wi-Fi | 2026-11-02, 11-19 | 10 | 22.4 min |
+| AI, Part D | `partD_home_wifi` | home Wi-Fi | 2026-11-19 | 10 (2 without snapshots) | 19.7 min |
+
+Part C is 50.5 min of video runs and 64.2 min of AI runs. "Failed" means no video reached the
+phone; those runs count in the failure metric and are left out of the other statistics.
+
+Things to know when reading the numbers:
+
+- **Hotspot is not a 5G link for the video.** On the phone's hotspot the glasses ↔ phone traffic
+  stays on the hotspot's own Wi-Fi (see above). For the AI runs, the 2026-11-02
+  `dsai_hotspot_slides` runs recorded the phone as also connected to `eduroam`, so we cannot say
+  that their Claude requests went over 5G.
+- **Two short leftover runs** are kept as raw data but are not a scenario:
+  `run1_dsai_out_pal3` (22 s, the glasses did not reach the phone) and
+  `run1_partD_dsai_hotspot_slides` (25 s). The second one's name also matches the pattern
+  `dsai_hotspot_slides`, so that scenario is aggregated with `'^run\d+_dsai_hotspot_slides'`.
+- **A few negative latencies** appear in the outdoor hotspot runs (down to −344 ms capture →
+  phone). Cross-device latencies depend on the glasses' clock offset from the ping/pong sync,
+  which is less accurate when the link's delay is changing quickly; they are not filtered out.
+- **The 2026-11-02 and 11-03 runs** were recorded with an earlier, laptop-driven version of the
+  tooling: their `meta.json` has fewer fields, and `dsai_hotspot_inside` has no phone → glasses
+  latency.
+- **AI runs contain only auto-snaps.** No temple-tap or voice request was made during the
+  recorded runs, so those two latencies are empty in every table.
