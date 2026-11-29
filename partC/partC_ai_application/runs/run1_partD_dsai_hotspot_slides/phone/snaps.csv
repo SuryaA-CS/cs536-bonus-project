@@ -1,0 +1,5 @@
+session_id,seq,created_ms,trigger,status,kind,ref_seq,prompt,ocr_ms,first_token_ms,total_ms,input_tokens,output_tokens,cache_read_tokens,cache_write_tokens,notes_chars,error,model,thread_mode,request_images,request_kb
+53,1,1795119717829,auto,done,NEW,0,,260,581,2201,4,205,0,2743,530,,claude-opus-5-5,off,1,129
+53,2,1795119721115,auto,skipped,NO_SLIDE,0,,160,0,0,0,0,0,0,0,,,,0,0
+53,3,1795119726134,auto,skipped,NO_SLIDE,0,,134,0,0,0,0,0,0,0,,,,0,0
+53,4,1795119734103,auto,skipped,NO_SLIDE,0,,176,0,0,0,0,0,0,0,,,,0,0

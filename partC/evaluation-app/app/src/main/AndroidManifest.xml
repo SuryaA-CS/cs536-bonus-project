@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- The network type / Wi-Fi signal recorded in each run's meta.json. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- The apps under test, which this app opens (Android 11+ package visibility). -->
+    <queries>
+        <package android:name="edu.purdue.cs536.sgstream.phone" />
+        <package android:name="edu.purdue.cs536.sgai.phone" />
+    </queries>
+
+    <application
+        android:allowBackup="false"
+        android:label="SA-ZL Evaluation"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
+        android:theme="@android:style/Theme.Material.Light.NoActionBar">
+        <activity
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|keyboard|navigation|uiMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- "Stop recording" in SA-ZL Video Stream / SA-ZL AI Notes hands the run (and its files) back here. -->
+            <intent-filter>
+                <action android:name="edu.purdue.cs536.eval.STOP" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

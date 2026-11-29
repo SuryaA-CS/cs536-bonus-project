@@ -1,0 +1,91 @@
+wall_us,event,detail
+1795115692250000,trace_start,run2_partD_dsai_out_hotspot
+1795115692251000,options,adaptive_bitrate=off age_drops=off
+1795115692252000,options,adaptive_bitrate=on age_drops=on
+1795115693531000,bitrate,1359537 congested: rtt 229 ms (base 8)
+1795115696036000,bitrate,1519537 stable
+1795115697039000,bitrate,1679537 stable
+1795115697541000,bitrate,1175675 congested: rtt 228 ms (base 8)
+1795115700047000,bitrate,1335675 stable
+1795115701049000,bitrate,1495675 stable
+1795115702052000,bitrate,1046972 congested: rtt 142 ms (base 5)
+1795115704058000,bitrate,1206972 stable
+1795115705061000,bitrate,1366972 stable
+1795115706064000,bitrate,1526972 stable
+1795115707067000,bitrate,1686972 stable
+1795115708069000,bitrate,1180880 congested: rtt 205 ms (base 5)
+1795115710576000,bitrate,1340880 stable
+1795115711580000,bitrate,1500880 stable
+1795115712582000,bitrate,1660880 stable
+1795115713585000,bitrate,1820880 stable
+1795115714587000,bitrate,1980880 stable
+1795115715594000,bitrate,2000000 stable
+1795115719602000,bitrate,1083263 congested: queue 244 ms
+1795115719734000,age_drop,"9 frames, oldest 377 ms old"
+1795115720148000,age_drop,"11 frames, oldest 425 ms old"
+1795115720604000,bitrate,758284 congested: frames dropped
+1795115721115000,age_drop,"1 frames, oldest 492 ms old"
+1795115721117000,age_drop,"13 frames, oldest 460 ms old"
+1795115721609000,bitrate,530798 congested: frames dropped
+1795115722612000,bitrate,371558 congested: queue 755 ms
+1795115722640000,state,disconnected: Broken pipe 10.210.25.184:8554 (gateway)
+1795115723642000,state,looking for phone 10.210.25.184:8554 (gateway)
+1795115726648000,state,connecting 10.186.102.120:8554 (remembered)
+1795115726665000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795115727666000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795115730671000,state,connecting 10.210.25.184:8554 (gateway)
+1795115730681000,bitrate,371558 reconnected
+1795115730682000,state,streaming 10.210.25.184:8554 (gateway)
+1795115731119000,bitrate,531558 stable
+1795115732121000,bitrate,691558 stable
+1795115733124000,bitrate,851558 stable
+1795115734130000,bitrate,1011558 stable
+1795115735134000,bitrate,1171558 stable
+1795115736136000,bitrate,1331558 stable
+1795115737138000,bitrate,1491558 stable
+1795115738162000,state,disconnected: Software caused connection abort 10.210.25.184:8554 (gateway)
+1795115739170000,state,looking for phone 10.210.25.184:8554 (gateway)
+1795115742175000,state,connecting 10.186.102.120:8554 (remembered)
+1795115742186000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795115743187000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795115746192000,state,connecting 10.210.25.184:8554 (gateway)
+1795115746203000,bitrate,1491558 reconnected
+1795115746203000,state,streaming 10.210.25.184:8554 (gateway)
+1795115746647000,bitrate,1651558 stable
+1795115747649000,bitrate,1811558 stable
+1795115748651000,bitrate,1971558 stable
+1795115749653000,bitrate,2000000 stable
+1795115759203000,state,disconnected: Socket closed 10.210.25.184:8554 (gateway)
+1795115760204000,state,looking for phone 10.210.25.184:8554 (gateway)
+1795115763208000,state,connecting 10.186.102.120:8554 (remembered)
+1795115763228000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795115764232000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795115766778000,state,connecting 10.210.25.184:8554 (beacon)
+1795115766849000,bitrate,2000000 reconnected
+1795115766850000,state,streaming 10.210.25.184:8554 (beacon)
+1795115767175000,bitrate,1400000 congested: frames dropped
+1795115768677000,bitrate,921930 congested: rtt 412 ms (base 10)
+1795115769444000,age_drop,"20 frames, oldest 716 ms old"
+1795115769679000,bitrate,645351 congested: frames dropped
+1795115771685000,bitrate,805351 stable
+1795115772687000,bitrate,965351 stable
+1795115773690000,bitrate,1125351 stable
+1795115774192000,bitrate,787745 congested: queue 162 ms
+1795115776198000,bitrate,947745 stable
+1795115777201000,bitrate,1107745 stable
+1795115778203000,bitrate,1267745 stable
+1795115779207000,bitrate,1427745 stable
+1795115780210000,bitrate,1587745 stable
+1795115781213000,bitrate,1747745 stable
+1795115782217000,bitrate,1907745 stable
+1795115783220000,bitrate,2000000 stable
+1795115792236000,bitrate,1400000 congested: rtt 133 ms (base 7)
+1795115794241000,bitrate,1560000 stable
+1795115795244000,bitrate,1092000 congested: rtt 127 ms (base 6)
+1795115797756000,bitrate,1252000 stable
+1795115798758000,bitrate,1412000 stable
+1795115799761000,bitrate,1572000 stable
+1795115800763000,bitrate,1732000 stable
+1795115801767000,bitrate,1892000 stable
+1795115802771000,bitrate,2000000 stable
+1795115817391000,trace_stop,

@@ -6,7 +6,7 @@ How to go from a fresh laptop to building, installing and running the two apps o
 | Project | Folder | What it is |
 |---|---|---|
 | (1) Smart-glass stream (Part A) | `smartglass-stream/` | Live video from the glasses' camera to the phone, relayed to the laptop |
-| (2) AI application (Part B) | `ai-application/` | "SG Notes": AI lecture notes on the glasses, with the phone talking to Claude |
+| (2) AI application (Part B) | `ai-application/` | "SA-ZL AI Notes": AI lecture notes on the glasses, with the phone talking to Claude |
 
 Each section below is complete on its own, starting from `usbipd`. You can skip steps you've
 already done (for example, binding a device).
@@ -94,15 +94,14 @@ WSL can't see USB devices by itself. usbipd-win forwards them from Windows.
 With the glasses plugged in and attached (step 1.1), on the same network as the laptop:
 ```bash
 cd smartglass-stream
-scripts/glasses-wifi-adb.sh
+scripts/wifi-adb.sh
 ```
-It runs `adb tcpip 5555` on the glasses and connects to `<glasses-ip>:5555`. When it says so,
-unplug the glasses. `adb devices -l` should now list the phone (USB serial) and `<ip>:5555`
-(model `Air2`).
-
-To put the phone on Wi-Fi as well, so no cables are needed, use the AI application's script
-from section 2.3. adb connections are shared, so the stream scripts use them too:
-`../ai-application/scripts/wifi-adb.sh`.
+It runs `adb tcpip 5555` on every device plugged in by USB and connects to `<ip>:5555` on the
+network the laptop shares with it (any Wi-Fi or the phone's hotspot). When it says so, unplug
+them. `adb devices -l` should now list `<ip>:5555` for the glasses (model `Air2`), and for the
+phone if it was plugged in too. All three projects share this script (`bonus_project/scripts/
+wifi-adb.sh`; each project's `scripts/wifi-adb.sh` runs it), and adb connections are shared
+across projects.
 
 ### 1.4 Build, install and start streaming
 
@@ -141,8 +140,8 @@ Close ffplay with `q`, and the Python client with `Ctrl+C`.
 |---|---|
 | Everything still connected | `scripts/deploy.sh --no-build` (or open the apps on the devices) |
 | Phone replugged | `usbipd attach --wsl --busid <BUSID>` in PowerShell |
-| **Glasses rebooted** | adb over Wi-Fi was reset: plug them in, attach (1.1), `scripts/glasses-wifi-adb.sh` |
-| Glasses on a new network or IP | `scripts/glasses-wifi-adb.sh` again (plugged in), or `adb connect <new-ip>:5555` |
+| **Glasses rebooted** | adb over Wi-Fi was reset: plug them in, attach (1.1), `scripts/wifi-adb.sh` |
+| Glasses on a new network or IP | `scripts/wifi-adb.sh`: it finds them on the laptop's network (or plug them in first) |
 
 ### 1.8 Troubleshooting
 
@@ -214,7 +213,7 @@ extract the key, so don't share builds.
    scripts/wifi-adb.sh
    ```
    For each USB device it finds the Wi-Fi or hotspot IP, runs `adb tcpip 5555` and connects to
-   `<ip>:5555`. It remembers the addresses in `scripts/.wifi-devices`.
+   `<ip>:5555`. It remembers the addresses in `bonus_project/scripts/.wifi-devices`.
 3. When it prints "You can unplug the cables", unplug both. `adb devices -l` should list
    `<phone-ip>:5555` (Pixel 9 Pro) and `<glasses-ip>:5555` (Air2).
 
@@ -223,12 +222,17 @@ extract the key, so don't share builds.
 ```bash
 scripts/deploy.sh
 ```
-This builds both apps, installs them (about 10 s over Wi-Fi), wakes the glasses and opens SG Notes
+This builds both apps, installs them (about 10 s over Wi-Fi), wakes the glasses and opens SA-ZL AI Notes
 on both. You'll see:
 
-* **Phone:** "Glasses: connected (INMO Air2, ...)", "Claude: connected (Claude Opus 5.5, ...)", and a
-  **Start new session** button.
-* **Glasses:** "Ready. Tap 'Start new session' on your phone."
+* **Phone:** "Glasses: connected (INMO Air2, ...)", "Claude: connected (Claude Opus 5.5, ...)", and the
+  **Start new session** and **Continue existing session** buttons.
+* **Glasses:** "Ready. Start or continue a session on your phone."
+
+To check the whole loop: tap **Start new session**, then tap the side of the glasses (or run
+`adb -s <glasses> shell input keyevent KEYCODE_ENTER`). The shutter sounds, and within about
+2 s Claude's notes on the photo stream onto the glasses and the phone. **End session** clears the
+glasses and saves everything; **Continue existing session** reopens saved sessions.
 
 Other commands:
 ```bash
@@ -236,7 +240,7 @@ scripts/deploy.sh --no-build   # reinstall + launch the last build
 scripts/launch.sh              # just open both apps
 scripts/stop.sh                # close both apps
 ```
-Without the laptop, open **SG Notes** on each device in either order; they find each other
+Without the laptop, open **SA-ZL AI Notes** on each device in either order; they find each other
 automatically (UDP beacon on port 8651, TCP on 8650).
 
 ### 2.5 Day to day
@@ -246,14 +250,14 @@ automatically (UDP beacon on port 8651, TCP on 8650).
 | Everything still connected | `scripts/deploy.sh` after code changes, or `scripts/launch.sh` |
 | Laptop restarted, or a device dropped off `adb devices` | `scripts/wifi-adb.sh` with nothing plugged in: it reconnects to the saved addresses |
 | **A device rebooted** | adb over Wi-Fi was reset on that device: plug it in, attach it (2.1 step 4), run `scripts/wifi-adb.sh` |
-| Devices moved to another network | Plug them in, attach them, run `scripts/wifi-adb.sh` (it records the new addresses) |
+| Devices moved to another network | `scripts/wifi-adb.sh`: it looks for them on the laptop's network (all three must share it); if that fails, plug them in and run it again |
 
 ### 2.6 Troubleshooting
 
 | Symptom | Fix |
 |---|---|
 | Device missing from `usbipd list` | Windows doesn't see it: data cable? device on and awake? another port? |
-| `wifi-adb.sh`: "not reachable at ..." | That device rebooted or changed network: plug it in, attach, run it again |
+| `wifi-adb.sh`: "not found on this laptop's networks" | That device rebooted (adb over Wi-Fi resets) or is on another network: plug it in, attach, run it again |
 | `wifi-adb.sh`: "no Wi-Fi address" | Join the device to the same network as the laptop first |
 | `deploy.sh`: "install stalled or failed; retrying" | The 49 MB phone APK can stall over USB/IP; it retries. Use adb over Wi-Fi (2.3) to avoid it |
 | Phone: "Claude: not connected" | Phone has no internet (on its own hotspot it needs mobile data), or the key in `local.properties` is wrong (fix it and rebuild) |
@@ -262,3 +266,21 @@ automatically (UDP beacon on port 8651, TCP on 8650).
 | Logs | `adb -s <device> logcat -s 'SGAI.*'` |
 
 More detail: `ai-application/README.md`.
+
+## (3) Evaluation (`partC/`)
+
+Part C records field runs of both apps with the **SA-ZL Evaluation** phone app. Runs are stored on the
+phone, so no laptop is needed while recording.
+
+1. Set up (1) and (2) above, so both apps are installed on the phone and the glasses.
+2. Build and install the SA-ZL Evaluation app:
+   `partC/scripts/deploy.sh`.
+3. On the phone, open **SA-ZL Evaluation → Video Streaming / AI Application → Start New Run**; for video
+   runs open SA-ZL Video Stream on the glasses too. Stop each run with the red **Stop recording** bar in
+   the app under test.
+4. Back at the laptop, with the phone on adb: `partC/scripts/pull_runs.sh` copies the runs into
+   `partC/partC_*/runs/<name>/` and computes their metrics (`--delete` frees the phone's copies).
+5. Plot from `partC/partC_*/`: `uv run scripts/plot_run.py <name>`,
+   `uv run scripts/plot_aggregate.py "<regex>"`, `uv run scripts/plot_compare.py "<regex>" "<regex>"`.
+
+More detail: `partC/README.md`.

@@ -18,9 +18,11 @@ final class StreamConfig {
     final int bitrateBps;
     /** Camera id; null means the first back-facing camera. */
     final String cameraId;
+    /** Part C experiment label: write traces to files/traces/&lt;trace&gt;/; null = no tracing. */
+    final String trace;
 
     private StreamConfig(String host, int port, int width, int height, int fps, int bitrateBps,
-                         String cameraId) {
+                         String cameraId, String trace) {
         this.host = host;
         this.port = port;
         this.width = width;
@@ -28,6 +30,7 @@ final class StreamConfig {
         this.fps = fps;
         this.bitrateBps = bitrateBps;
         this.cameraId = cameraId;
+        this.trace = trace;
     }
 
     static StreamConfig fromIntent(Intent intent) {
@@ -40,6 +43,7 @@ final class StreamConfig {
                 intent.getIntExtra("height", 720),
                 intent.getIntExtra("fps", 30),
                 intent.getIntExtra("bitrate", 2_000_000),
-                intent.getStringExtra("camera"));
+                intent.getStringExtra("camera"),
+                intent.getStringExtra("trace"));
     }
 }

@@ -1,0 +1,8 @@
+wall_us,event,detail
+1794337541842000,trace_start,run1_dsai_outside_hotspot
+1794337542960000,glasses_connected,10.132.111.132
+1794337542963000,stream_info,1280x720@30 2000kbps (sprd Air2)
+1794337543923000,glasses_disconnected,10.132.111.132: null
+1794337544889000,glasses_connected,10.132.111.132
+1794337544916000,stream_info,1280x720@30 2000kbps (sprd Air2)
+1794337626460000,trace_stop,

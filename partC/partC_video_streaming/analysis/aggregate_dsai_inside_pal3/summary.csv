@@ -1,0 +1,32 @@
+metric,unit,n,mean,median,std,min,max,p5,p95
+Runs,count,10,,10,,,,,
+Failed runs (no video reached the phone),count,10,,1,,,,,
+Minutes of video,min,9,,14.3492,,,,,
+Uplink throughput (glasses → phone),kbps,9,1944.9324,1986.2911,61.5187,1826.3232,1994.2204,1847.29,1993.0272
+Downlink throughput (phone → glasses),kbps,9,0.1448,0.1458,0.0035,0.139,0.1491,0.1396,0.1488
+Uplink frame rate,fps,9,29.2987,29.9153,0.9332,27.5094,30.0126,27.832,30.0105
+Displayed frame rate on the phone,fps,9,29.1729,29.9182,1.1014,27.5244,30.0232,27.5269,30.0183
+Capture → phone latency (median),ms,9,55.6778,55.1,2.1064,53.5,60.5,53.7,59.14
+Capture → phone latency (p95),ms,9,918.2267,144.5,1361.7896,63.955,3999.665,64.173,3266.151
+Capture → shown on the phone (median),ms,9,70.8333,70.6,2.4408,68.6,76.3,68.64,74.82
+Capture → shown on the phone (p95),ms,9,839.5044,164.335,1311.6899,83.66,4099.74,84.636,2953.04
+Phone → glasses latency (median),ms,9,5.1111,5.0,0.8937,4.0,7.0,4.2,6.4
+Glasses ↔ phone RTT (median),ms,9,13.5,12.0,3.2596,11.0,20.0,11.0,18.6
+Uplink jitter (RFC 3550),ms,9,10.8592,9.5975,6.1959,5.5276,22.8219,5.5518,20.7047
+Playback jitter (RFC 3550),ms,9,11.8787,10.4,6.0337,6.745,23.9129,6.7938,21.632
+Uplink stalls per minute,stalls/min,9,4.676,3.6333,6.1492,0.0,18.3519,0.0,14.6235
+Playback stalls per minute,stalls/min,9,4.8218,2.989,6.6254,0.0,19.7826,0.0,15.7276
+Uplink stalled share of time,fraction,9,0.046,0.0162,0.0551,0.0,0.1383,0.0,0.1251
+Playback stalled share of time,fraction,9,0.0466,0.0138,0.0568,0.0,0.1442,0.0,0.1292
+Uplink longest gap,ms,9,1671.0,391.0,3079.5006,74.0,9631.0,76.0,6579.0
+Downlink longest silence,ms,9,1949.3333,1002.0,2842.0,1001.0,9528.0,1001.4,6118.0
+Frames dropped before sending,fraction,9,0.0133,0.0,0.022,0.0,0.0542,0.0,0.0511
+Phone decode + display delay (median),ms,9,15.1556,15.2,0.4333,14.6,15.8,14.6,15.68
+Disconnects per run,count,9,0.1111,0.0,0.3333,0.0,1.0,0.0,0.6
+Failures per run (disconnects + stream lost),count,9,0.1111,0.0,0.3333,0.0,1.0,0.0,0.6
+Encoder target bitrate (mean; Part D adaptive bitrate),kbps,9,2000.0,2000.0,0.0,2000.0,2000.0,2000.0,2000.0
+Frames dropped for age (Part D),count,9,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+Time disconnected or lost,s,9,1.0477,0.0,3.143,0.0,9.429,0.0,5.6574
+"Capture → phone latency, all frames",ms,25206,154.3564,55.1,535.0224,36.3,5797.9,45.6,387.875
+"Capture → shown on the phone, all frames",ms,25082,165.0517,70.1,522.8843,50.3,5815.9,60.1,358.75
+"Phone → glasses latency, all messages",ms,748,7.25,5.0,15.9819,1.5,343.5,3.0,14.825

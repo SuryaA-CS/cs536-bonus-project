@@ -1,0 +1,40 @@
+{
+  "name": "run1_dsai_out_pal3",
+  "kind": "video",
+  "app": "SA-ZL Video Stream",
+  "started_local": "2026-11-19 14:09:37",
+  "started_utc": "2026-11-19T19:09:37Z",
+  "started_ms": 1795115377532,
+  "phone": "Google Pixel 9 Pro (Android 17)",
+  "network_at_start": {
+    "transport": "wifi",
+    "down_kbps_estimate": 30000,
+    "up_kbps_estimate": 12000,
+    "signal_strength": -84,
+    "wifi_rssi_dbm": -84,
+    "wifi_link_mbps": 136,
+    "wifi_frequency_mhz": 5975
+  },
+  "recorded_by": "SA-ZL Evaluation app (on the phone)",
+  "stopped_local": "2026-11-19 14:09:59",
+  "stopped_utc": "2026-11-19T19:09:59Z",
+  "duration_s": 21.9,
+  "network_at_stop": {
+    "transport": "wifi",
+    "down_kbps_estimate": 30000,
+    "up_kbps_estimate": 12000,
+    "signal_strength": -85,
+    "wifi_rssi_dbm": -85,
+    "wifi_link_mbps": 68,
+    "wifi_frequency_mhz": 5975
+  },
+  "files": [
+    "phone\/phone_frames.csv",
+    "phone\/phone_events.csv",
+    "phone\/phone_downlink.csv",
+    "phone\/phone_display.csv",
+    "logs\/phone_logcat.txt"
+  ],
+  "warnings": [],
+  "headline": "FAILED: no video reached the phone"
+}

@@ -1,0 +1,16 @@
+wall_us,event,detail
+1795115836524000,trace_start,run3_partD_dsai_out_hotspot
+1795115836524000,options,adaptive_bitrate=on age_drops=on
+1795115836580000,glasses_connected,10.210.25.132
+1795115836580000,stream_info,1280x720@30 2000kbps (sprd Air2)
+1795115873955000,glasses_disconnected,10.210.25.132: Socket closed
+1795115873956000,glasses_connected,10.210.25.132
+1795115873957000,stream_info,1280x720@30 2000kbps (sprd Air2)
+1795115899096000,glasses_disconnected,10.210.25.132: Socket closed
+1795115899097000,glasses_connected,10.210.25.132
+1795115899099000,stream_info,1280x720@30 2000kbps (sprd Air2)
+1795115940428000,glasses_disconnected,10.210.25.132: Socket closed
+1795115940428000,glasses_connected,10.210.25.132
+1795115940430000,stream_info,1280x720@30 2000kbps (sprd Air2)
+1795115956634000,glasses_trace_received,
+1795115956635000,trace_stop,

@@ -4,8 +4,10 @@ import android.content.Context;
 import android.net.DhcpInfo;
 import android.net.wifi.WifiManager;
 import android.os.Build;
+import android.util.Base64;
 import android.util.Log;
 
+import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
@@ -20,13 +22,16 @@ import java.net.InetSocketAddress;
 import java.net.Socket;
 import java.net.SocketTimeoutException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 
 import edu.purdue.cs536.sgai.common.Link;
 
 /**
  * Keeps the glasses connected to the phone app: finds the phone (explicit host, then the
  * phone's UDP beacon, then the Wi-Fi gateway, which is the phone on its own hotspot), holds a
- * TCP connection with heartbeats, and reconnects whenever it drops.
+ * TCP connection with heartbeats, reconnects whenever it drops, and tracks the session and
+ * notes state the phone pushes.
  */
 final class PhoneLink {
     private static final String TAG = "SGAI.PhoneLink";
@@ -36,6 +41,23 @@ final class PhoneLink {
 
     enum Status { SEARCHING, CONNECTING, CONNECTED }
 
+    /** One snap's notes, as shown on the glasses' notes page. */
+    static final class NotesEntry {
+        final int snap;
+        final String text;
+        /** "streaming", "done", or an error message. */
+        final String status;
+        /** Voice requests: what the user asked; otherwise null. */
+        final String prompt;
+
+        NotesEntry(int snap, String text, String status, String prompt) {
+            this.snap = snap;
+            this.text = text;
+            this.status = status;
+            this.prompt = prompt;
+        }
+    }
+
     interface Listener {
         /** Called from the link thread whenever anything shown on screen changes. */
         void onChanged();
@@ -44,13 +66,45 @@ final class PhoneLink {
     private final Context context;
     private final String fixedHost;
     private final Listener listener;
+    private final Object sendLock = new Object();
 
     private volatile boolean running;
     private volatile Status status = Status.SEARCHING;
     private volatile String phoneAddress;
     private volatile String auth = Link.AUTH_SIGNED_OUT;
     private volatile String message = "";
+    private volatile boolean sessionActive;
+    private volatile String sessionTitle = "";
+    private volatile boolean sessionAuto = true;
+    private volatile float sessionZoom = (float) Link.DEFAULT_ZOOM;
+    /** BONUS-PartD: compress photos before upload (switch on the phone, sent with the session). */
+    private volatile boolean sessionCompress;
+    /** BONUS-PartD: reveal streaming notes smoothly (switch on the phone, sent with the session). */
+    private volatile boolean sessionSmooth;
+    /** What the phone decided about the latest snap ("New slide", "Same slide, skipped"...). */
+    private volatile String lastResult = "";
+    private volatile int queued;
+    /** Voice request state pushed by the phone: the request it's about, live words, and whether it's over. */
+    private volatile int voiceId;
+    private volatile String voiceText = "";
+    private volatile boolean voiceEnded;
+    /** Part C: the evaluation run's trace while its session is active, else null. */
+    private volatile EvalTrace trace;
+    /** The session's notes page, oldest snap first. Guarded by itself. */
+    private final List<Entry> notes = new ArrayList<>();
+
+    private static final class Entry {
+        final int snap;
+        final StringBuilder text = new StringBuilder();
+        String status = "streaming";
+        String prompt;
+
+        Entry(int snap) {
+            this.snap = snap;
+        }
+    }
     private volatile Socket socket;
+    private volatile OutputStream out;
     private Thread thread;
     private WifiManager.MulticastLock multicastLock;
 
@@ -68,6 +122,58 @@ final class PhoneLink {
     String auth() { return auth; }
 
     String message() { return message; }
+
+    boolean sessionActive() { return sessionActive; }
+
+    String sessionTitle() { return sessionTitle; }
+
+    /** Auto-snap switched on (on the phone's live screen). */
+    boolean sessionAuto() { return sessionAuto; }
+
+    /** Camera digital zoom chosen on the phone. */
+    float sessionZoom() { return sessionZoom; }
+
+    boolean sessionCompress() { return sessionCompress; }
+
+    boolean sessionSmooth() { return sessionSmooth; }
+
+    String lastResult() { return lastResult; }
+
+    /** Snaps waiting on the phone behind the one being answered. */
+    int queued() { return queued; }
+
+    /** Records a Part C evaluation event (no-op outside an evaluation run). */
+    void trace(String event, int id, int seq, String detail) {
+        EvalTrace t = trace;
+        if (t != null) t.event(event, id, seq, detail);
+    }
+
+    /** Same, at an earlier time {@code tMs} (glasses clock). */
+    void trace(long tMs, String event, int id, int seq, String detail) {
+        EvalTrace t = trace;
+        if (t != null) t.event(tMs, event, id, seq, detail);
+    }
+
+    /** Evaluation: true once per snap, when its first word of notes is on screen. */
+    boolean firstWordShown(int seq) {
+        EvalTrace t = trace;
+        return t != null && t.firstWordShown(seq);
+    }
+
+    /** The phone's live transcript of voice request {@code id} ("" if none yet). */
+    String voiceText(int id) { return voiceId == id ? voiceText : ""; }
+
+    /** The phone has finished with voice request {@code id} (sent to Claude, or failed). */
+    boolean voiceEnded(int id) { return voiceId == id && voiceEnded; }
+
+    /** Snapshot of the notes page, oldest snap first. */
+    List<NotesEntry> notes() {
+        synchronized (notes) {
+            List<NotesEntry> out = new ArrayList<>(notes.size());
+            for (Entry e : notes) out.add(new NotesEntry(e.snap, e.text.toString(), e.status, e.prompt));
+            return out;
+        }
+    }
 
     void start() {
         running = true;
@@ -88,6 +194,63 @@ final class PhoneLink {
         if (multicastLock != null && multicastLock.isHeld()) multicastLock.release();
     }
 
+    /** Sends a snapped photo to the phone. Blocking; call off the UI thread. */
+    boolean sendSnap(int id, byte[] jpeg, int width, int height, boolean auto) {
+        return sendSnap(id, jpeg, width, height, auto, 0);
+    }
+
+    /** @param voice the voice request this photo belongs to, or 0 */
+    boolean sendSnap(int id, byte[] jpeg, int width, int height, boolean auto, int voice) {
+        if (!sessionActive) return dropSnap(id);
+        try {
+            JSONObject msg = new JSONObject().put("type", Link.TYPE_SNAP).put("id", id).put("auto", auto)
+                    .put("width", width).put("height", height)
+                    .put("jpeg", Base64.encodeToString(jpeg, Base64.NO_WRAP));
+            if (voice != 0) msg.put("voice", voice);
+            if (!sessionActive) return dropSnap(id); // ended while the photo was being prepared
+            return send(msg);
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
+    /**
+     * A photo taken as the session ended is not uploaded: the phone has no session for it, and at
+     * the end of an evaluation run the phone app goes to the background, where Android stops its
+     * network; an upload in flight then can't finish, and its blocked write held up the link
+     * (heartbeats included) for minutes, so the glasses missed the next run.
+     */
+    private boolean dropSnap(int id) {
+        Log.i(TAG, "snap " + id + ": not uploaded, the session has ended");
+        return false;
+    }
+
+    /** Voice request messages ({@link Link#VOICE_START}, stop, cancel). Blocking. */
+    boolean sendVoice(String op, int id, String reason) {
+        try {
+            JSONObject msg = new JSONObject().put("type", Link.TYPE_VOICE).put("op", op).put("id", id);
+            if (reason != null) msg.put("reason", reason);
+            if (Link.VOICE_START.equals(op)) {
+                voiceId = id;
+                voiceText = "";
+                voiceEnded = false;
+            }
+            return send(msg);
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
+    /** One chunk of a voice request's audio. Blocking. */
+    boolean sendVoiceAudio(int id, byte[] pcm) {
+        try {
+            return send(new JSONObject().put("type", Link.TYPE_VOICE).put("op", Link.VOICE_AUDIO).put("id", id)
+                    .put("pcm", Base64.encodeToString(pcm, Base64.NO_WRAP)));
+        } catch (JSONException e) {
+            return false;
+        }
+    }
+
     private void loop() {
         while (running) {
             setStatus(Status.SEARCHING, null);
@@ -97,12 +260,17 @@ final class PhoneLink {
                 sleep(RETRY_DELAY_MS);
                 continue;
             }
+            reachedPhone = false;
             try {
                 talkTo(phone);
             } catch (IOException | JSONException e) {
-                if (running) Log.i(TAG, "link to " + phone + " ended: " + e.getMessage());
+                if (running) Log.i(TAG, "link to " + phone + " (" + lastSource + ") ended: " + e.getMessage());
             } finally {
+                // Keep using whichever of the remembered address and the gateway reached the phone.
+                if ("remembered".equals(lastSource)) preferRemembered = reachedPhone;
+                else if ("gateway".equals(lastSource)) preferRemembered = !reachedPhone;
                 closeSocket();
+                out = null;
                 auth = Link.AUTH_SIGNED_OUT;
                 message = "";
             }
@@ -116,13 +284,16 @@ final class PhoneLink {
         socket = s;
         s.setTcpNoDelay(true);
         s.connect(phone, CONNECT_TIMEOUT_MS);
+        reachedPhone = true;
         s.setSoTimeout(Link.PING_INTERVAL_MS);
-        OutputStream out = s.getOutputStream();
+        out = s.getOutputStream();
         BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.UTF_8));
 
-        send(out, new JSONObject().put("type", Link.TYPE_HELLO)
+        if (!send(new JSONObject().put("type", Link.TYPE_HELLO)
                 .put("device", Build.MANUFACTURER + " " + Build.MODEL)
-                .put("version", Link.PROTOCOL_VERSION));
+                .put("version", Link.PROTOCOL_VERSION))) {
+            throw new IOException("could not send hello");
+        }
         setStatus(Status.CONNECTED, phone.getAddress().getHostAddress());
 
         long lastHeard = System.currentTimeMillis();
@@ -130,7 +301,9 @@ final class PhoneLink {
         while (running) {
             long now = System.currentTimeMillis();
             if (now >= nextPing) {
-                send(out, new JSONObject().put("type", Link.TYPE_PING));
+                if (!send(new JSONObject().put("type", Link.TYPE_PING).put("t0", now))) {
+                    throw new IOException("send failed");
+                }
                 nextPing = now + Link.PING_INTERVAL_MS;
             }
             if (now - lastHeard > Link.LINK_TIMEOUT_MS) throw new IOException("phone stopped responding");
@@ -147,23 +320,201 @@ final class PhoneLink {
     }
 
     private void handle(JSONObject msg) {
-        if (Link.TYPE_STATE.equals(msg.optString("type"))) {
-            auth = msg.optString("auth", Link.AUTH_SIGNED_OUT);
-            message = msg.optString("message", "");
-            listener.onChanged();
+        switch (msg.optString("type")) {
+            case Link.TYPE_STATE:
+                auth = msg.optString("auth", Link.AUTH_SIGNED_OUT);
+                message = msg.optString("message", "");
+                break;
+            case Link.TYPE_SESSION:
+                boolean active = msg.optBoolean("active");
+                if (active != sessionActive || !active) clearNotes();
+                sessionActive = active;
+                sessionTitle = msg.optString("title", "");
+                sessionAuto = msg.optBoolean("auto", true);
+                sessionZoom = (float) msg.optDouble("zoom", Link.DEFAULT_ZOOM);
+                sessionCompress = msg.optBoolean("compress", false);
+                sessionSmooth = msg.optBoolean("smooth", false);
+                if (!active) lastResult = "";
+                updateTrace(active ? msg.optString("eval", "") : "");
+                break;
+            case Link.TYPE_SNAP_RESULT:
+                lastResult = msg.optString("message", "");
+                trace("snap_result", 0, msg.optInt("snap"), msg.optString("kind"));
+                break;
+            case Link.TYPE_SNAP_RECEIVED:
+                queued = msg.optInt("queued");
+                trace("snap_received", msg.optInt("id"), msg.optInt("snap"), "");
+                break;
+            case Link.TYPE_NOTES:
+                handleNotes(msg);
+                break;
+            case Link.TYPE_VOICE:
+                if (msg.optInt("id") != voiceId) return; // about an older request
+                switch (msg.optString("op")) {
+                    case Link.VOICE_PARTIAL:
+                        voiceText = msg.optString("text", "");
+                        break;
+                    case Link.VOICE_FINAL:
+                        voiceText = msg.optString("text", "");
+                        voiceEnded = true;
+                        trace("voice_final", voiceId, msg.optInt("snap"), "");
+                        lastResult = "Asked: \u201c" + voiceText + "\u201d";
+                        break;
+                    case Link.VOICE_FAILED:
+                        voiceEnded = true;
+                        trace("voice_failed", voiceId, 0, msg.optString("text", ""));
+                        lastResult = msg.optString("text", "Voice request failed");
+                        break;
+                    default:
+                        return;
+                }
+                break;
+            case Link.TYPE_PONG:
+                EvalTrace t = trace;
+                if (t != null && msg.has("t0") && msg.has("t")) {
+                    t.clock(msg.optLong("t0"), msg.optLong("t"), System.currentTimeMillis());
+                }
+                return; // heartbeat; nothing to redraw
+            default:
+                Log.w(TAG, "unknown message " + msg.optString("type"));
+                return;
+        }
+        listener.onChanged();
+    }
+
+    private void handleNotes(JSONObject msg) {
+        String op = msg.optString("op");
+        String text = msg.optString("text", "");
+        int snap = msg.optInt("snap");
+        synchronized (notes) {
+            switch (op) {
+                case Link.NOTES_START:
+                    EvalTrace t = trace;
+                    if (t != null) t.notesStarted(snap);
+                    entry(snap).status = "streaming";
+                    if (msg.has("prompt")) entry(snap).prompt = msg.optString("prompt");
+                    queued = msg.optInt("queued", Math.max(0, queued - 1));
+                    break;
+                case Link.NOTES_DELTA:
+                    entry(snap).text.append(text);
+                    break;
+                case Link.NOTES_DONE:
+                    entry(snap).status = "done";
+                    trace("notes_done", 0, snap, "");
+                    break;
+                case Link.NOTES_ERROR:
+                    if (snap == 0) {
+                        message = text; // not about a particular snap (e.g. no session running)
+                    } else {
+                        entry(snap).status = text.isEmpty() ? "error" : text;
+                        trace("notes_error", 0, snap, text);
+                    }
+                    break;
+                case Link.NOTES_HISTORY:
+                    notes.clear();
+                    JSONArray items = msg.optJSONArray("items");
+                    for (int i = 0; items != null && i < items.length(); i++) {
+                        JSONObject item = items.optJSONObject(i);
+                        if (item == null) continue;
+                        Entry e = entry(item.optInt("snap"));
+                        e.text.append(item.optString("text", ""));
+                        e.status = item.optString("status", "done");
+                        if (item.has("prompt")) e.prompt = item.optString("prompt");
+                    }
+                    break;
+                default:
+                    Log.w(TAG, "unknown notes op " + op);
+            }
         }
     }
 
-    private static void send(OutputStream out, JSONObject msg) throws IOException {
-        out.write((msg.toString() + "\n").getBytes(StandardCharsets.UTF_8));
-        out.flush();
+    /**
+     * Part C: starts tracing when a session for evaluation run {@code run} begins, and sends the
+     * trace to the phone when it ends (or another run's session begins). Link thread.
+     */
+    private void updateTrace(String run) {
+        EvalTrace t = trace;
+        if (t != null && !t.run.equals(run)) {
+            trace = null;
+            t.event("trace_stop", 0, 0, "");
+            try {
+                boolean sent = send(t.toMessage());
+                Log.i(TAG, "evaluation trace for " + t.run + (sent ? " sent" : " NOT sent (link down)"));
+            } catch (JSONException e) {
+                Log.e(TAG, "evaluation trace not sent", e);
+            }
+        }
+        if (!run.isEmpty() && trace == null) {
+            trace = new EvalTrace(run);
+            trace.event("trace_start", 0, 0, run);
+            Log.i(TAG, "evaluation run " + run + ": tracing");
+        }
     }
 
+    /** The entry for a snap, appended at the bottom of the page if it's new. Hold the lock. */
+    private Entry entry(int snap) {
+        for (int i = notes.size() - 1; i >= 0; i--) {
+            if (notes.get(i).snap == snap) return notes.get(i);
+        }
+        Entry e = new Entry(snap);
+        notes.add(e);
+        return e;
+    }
+
+    private void clearNotes() {
+        synchronized (notes) {
+            notes.clear();
+        }
+        queued = 0;
+    }
+
+    /** Writes one JSON line; safe from any thread (the link thread pings, the camera thread snaps). */
+    private boolean send(JSONObject msg) {
+        OutputStream o = out;
+        if (o == null) return false;
+        byte[] bytes = (msg.toString() + "\n").getBytes(StandardCharsets.UTF_8);
+        synchronized (sendLock) {
+            try {
+                o.write(bytes);
+                o.flush();
+                return true;
+            } catch (IOException e) {
+                closeSocket(); // the link thread notices and reconnects
+                return false;
+            }
+        }
+    }
+
+    /** How the phone was found for the current attempt: fixed, beacon, remembered or gateway. */
+    private volatile String lastSource = "";
+    /** Without a beacon: try the remembered address next (else the gateway). */
+    private volatile boolean preferRemembered = true;
+    /** The current attempt reached the phone (TCP connected). */
+    private volatile boolean reachedPhone;
+
+    /**
+     * Finds the phone: a fixed host (launch extra) wins; otherwise the phone's UDP beacon;
+     * otherwise the {@link RememberedPhone remembered address} (networks without broadcast
+     * between devices, e.g. PAL3.0) and the Wi-Fi gateway (the phone's hotspot), alternating
+     * until one works.
+     */
     private InetSocketAddress locate() {
-        if (fixedHost != null) return new InetSocketAddress(fixedHost, Link.CONTROL_PORT);
+        if (fixedHost != null) {
+            lastSource = "fixed";
+            return new InetSocketAddress(fixedHost, Link.CONTROL_PORT);
+        }
         InetSocketAddress fromBeacon = listenForBeacon();
-        if (fromBeacon != null) return fromBeacon;
+        if (fromBeacon != null) {
+            lastSource = "beacon";
+            return fromBeacon;
+        }
+        String remembered = RememberedPhone.get(context);
         InetAddress gateway = wifiGateway();
+        if (remembered != null && (preferRemembered || gateway == null)) {
+            lastSource = "remembered";
+            return new InetSocketAddress(remembered, Link.CONTROL_PORT);
+        }
+        lastSource = "gateway";
         return gateway == null ? null : new InetSocketAddress(gateway, Link.CONTROL_PORT);
     }
 

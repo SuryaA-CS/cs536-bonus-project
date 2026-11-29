@@ -21,7 +21,9 @@ import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
@@ -29,8 +31,9 @@ import edu.purdue.cs536.sgai.common.Link;
 
 /**
  * Accepts the glasses app on {@link Link#CONTROL_PORT}, announces itself with a UDP beacon on
- * every network the phone is on (hotspot, Wi-Fi), answers heartbeats, and pushes the current
- * sign-in state to the glasses. One pair of glasses at a time; the newest connection wins.
+ * every network the phone is on (hotspot, Wi-Fi), answers heartbeats, and exchanges messages
+ * with the glasses. "Sticky" messages (connection state, session, latest notes) are replayed
+ * whenever the glasses (re)connect. One pair of glasses at a time; the newest connection wins.
  */
 final class GlassesServer {
     private static final String TAG = "SGAI.GlassesServer";
@@ -38,6 +41,9 @@ final class GlassesServer {
     interface Listener {
         /** Glasses connected ({@code device} non-null) or disconnected (both null). Background thread. */
         void onGlassesChanged(String device, String address);
+
+        /** Any other message from the glasses (e.g. a snap). Background thread. */
+        void onGlassesMessage(JSONObject msg);
     }
 
     private final Listener listener;
@@ -47,10 +53,12 @@ final class GlassesServer {
     private volatile boolean running;
     private volatile ServerSocket server;
     private volatile Socket glasses;
-    private volatile JSONObject state = stateMessage(Link.AUTH_SIGNED_OUT, "");
+    /** Replayed to the glasses on every connection, in insertion order. */
+    private final Map<String, JSONObject> sticky = new LinkedHashMap<>();
 
     GlassesServer(Listener listener) {
         this.listener = listener;
+        setSticky(Link.TYPE_STATE, stateMessage(Link.AUTH_SIGNED_OUT, ""));
     }
 
     void start() throws IOException {
@@ -70,11 +78,34 @@ final class GlassesServer {
         writer.shutdownNow();
     }
 
-    /** Sets the sign-in state shown on the glasses; sent now and to every future connection. */
+    /** Sets the connection state shown on the glasses; sent now and on every future connection. */
     void setState(String auth, String message) {
-        state = stateMessage(auth, message);
+        setSticky(Link.TYPE_STATE, stateMessage(auth, message));
+        send(sticky(Link.TYPE_STATE));
+    }
+
+    /** Remembers {@code msg} under {@code key} to replay on reconnect (null removes it). Doesn't send. */
+    void setSticky(String key, JSONObject msg) {
+        synchronized (sticky) {
+            if (msg == null) sticky.remove(key);
+            else sticky.put(key, msg);
+        }
+    }
+
+    private JSONObject sticky(String key) {
+        synchronized (sticky) {
+            return sticky.get(key);
+        }
+    }
+
+    boolean isConnected() {
+        return glasses != null;
+    }
+
+    /** Sends a message to the connected glasses, if any. Never blocks. */
+    void send(JSONObject msg) {
         Socket s = glasses;
-        if (s != null) send(s, state);
+        if (s != null && msg != null) send(s, msg);
     }
 
     private void acceptLoop() {
@@ -105,14 +136,20 @@ final class GlassesServer {
                         String device = msg.optString("device", "glasses");
                         Log.i(TAG, "glasses connected: " + device + " at " + address);
                         announced = true;
+                        List<JSONObject> replay;
+                        synchronized (sticky) {
+                            replay = new ArrayList<>(sticky.values());
+                        }
+                        for (JSONObject m : replay) send(s, m);
                         listener.onGlassesChanged(device, address);
-                        send(s, state);
                         break;
                     case Link.TYPE_PING:
-                        send(s, new JSONObject().put("type", Link.TYPE_PONG));
+                        // t: this phone's clock, for the glasses' clock sync (Part C evaluation).
+                        send(s, new JSONObject().put("type", Link.TYPE_PONG).put("t0", msg.optLong("t0"))
+                                .put("t", System.currentTimeMillis()));
                         break;
                     default:
-                        Log.w(TAG, "unknown message " + line);
+                        listener.onGlassesMessage(msg);
                 }
             }
         } catch (IOException | JSONException e) {

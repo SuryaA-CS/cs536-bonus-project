@@ -1,0 +1,5 @@
+wall_us,event,detail
+1794538911089000,trace_start,run8_home_wifi
+1794538911090000,glasses_already_connected,192.168.4.47
+1794538976100000,glasses_trace_received,
+1794538976101000,trace_stop,

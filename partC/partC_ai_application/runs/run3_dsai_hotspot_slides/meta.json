@@ -1,0 +1,15 @@
+{
+  "name": "run3_dsai_hotspot_slides",
+  "kind": "ai",
+  "app": "SG Notes",
+  "started_local": "2026-11-02 11:58:06",
+  "started_utc": "2026-11-02T19:58:06+00:00",
+  "phone_serial": "10.40.0.173:5555",
+  "glasses_serial": "10.40.0.141:5555",
+  "warnings": [],
+  "stopped_local": "2026-11-02 12:00:23",
+  "duration_s": 128.4,
+  "laptop_ssid": "Pixel_1320",
+  "phone_wifi": "Wifi is connected to \"eduroam\"",
+  "headline": "17 snaps (0 voice) \u00b7 snap\u2192first word 2.6 s \u00b7 voice\u2192first word - \u00b7 skipped 8 \u00b7 errors 0"
+}

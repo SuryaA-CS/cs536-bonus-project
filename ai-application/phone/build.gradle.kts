@@ -23,6 +23,11 @@ android {
         versionCode = 1
         versionName = "0.1"
         buildConfigField("String", "ANTHROPIC_API_KEY", "\"$anthropicApiKey\"")
+        // Pixel phones are arm64; ML Kit's native libraries for other CPUs would double the APK.
+        // (Add "x86_64" to run the app on the Android emulator.)
+        ndk {
+            abiFilters += listOf("arm64-v8a")
+        }
     }
 
     buildFeatures {
@@ -46,4 +51,6 @@ android {
 dependencies {
     implementation(project(":common"))
     implementation("com.anthropic:anthropic-java:3.3.0")
+    // On-device text recognition (bundled Latin model; works offline) for the slide check.
+    implementation("com.google.mlkit:text-recognition:16.0.1")
 }

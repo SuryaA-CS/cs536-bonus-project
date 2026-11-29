@@ -1,0 +1,15 @@
+{
+  "name": "run9_dsai_hotspot_insids",
+  "kind": "video",
+  "app": "SG Stream",
+  "started_local": "2026-11-03 15:45:24",
+  "started_utc": "2026-11-03T23:45:24+00:00",
+  "phone_serial": "10.40.0.173:5555",
+  "glasses_serial": "10.40.0.141:5555",
+  "warnings": [],
+  "stopped_local": "2026-11-03 15:46:43",
+  "duration_s": 73.2,
+  "laptop_ssid": "Pixel_1320",
+  "phone_wifi": "",
+  "headline": "up 1990 kbps \u00b7 latency 49 ms (shown 67 ms) \u00b7 stalls 2 / 2 \u00b7 disconnects 0"
+}

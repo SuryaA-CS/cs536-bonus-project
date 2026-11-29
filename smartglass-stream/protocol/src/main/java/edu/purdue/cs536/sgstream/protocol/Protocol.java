@@ -30,6 +30,12 @@ import java.util.Map;
  * {@link #CTRL_HEARTBEAT}, or {@link #CTRL_PONG} followed by two i64s (echoed glasses send
  * time, phone receive time) answering a {@link #TYPE_PING} packet.
  *
+ * <p>Part C evaluation traces: {@link #CTRL_TRACE_START} followed by a hex-encoded label (see
+ * {@link #encodeTraceStart}) asks the glasses to trace under that label; {@link #CTRL_TRACE_STOP}
+ * asks them to stop and send their trace files back as {@link #TYPE_TRACE_FILE} packets
+ * (payload: file name, '\n', contents) followed by one {@link #TYPE_TRACE_DONE}. Labels are hex
+ * so that glasses builds that don't know these messages ignore every byte of them.
+ *
  * <p>Clock sync: the glasses ping once a second and estimate the phone-minus-glasses clock
  * offset NTP-style from the lowest-RTT sample. Once synced, frames carry
  * {@link #FLAG_CLOCK_SYNCED} and their {@code wallClockUs} is in the phone's clock.
@@ -57,6 +63,10 @@ public final class Protocol {
     public static final byte TYPE_PING = 4;
     /** Phone to laptop answer to a TYPE_PING: ptsUs = echoed send time, wallClockUs = phone receive time. */
     public static final byte TYPE_PONG = 5;
+    /** Glasses to phone, after {@link #CTRL_TRACE_STOP}: one trace file (name, '\n', contents). */
+    public static final byte TYPE_TRACE_FILE = 6;
+    /** Glasses to phone: all trace files have been sent. */
+    public static final byte TYPE_TRACE_DONE = 7;
 
     public static final int FLAG_KEYFRAME = 1;
     /** wallClockUs has been converted to the phone's clock. */
@@ -68,6 +78,18 @@ public final class Protocol {
     public static final int HEARTBEAT_INTERVAL_MS = 1000;
     public static final int HEARTBEAT_TIMEOUT_MS = 5000;
     public static final int CTRL_PONG = 'P';
+    /** Phone to glasses: start tracing; followed by 4 hex digits (label length) and the hex label. */
+    public static final int CTRL_TRACE_START = 'T';
+    /** Phone to glasses: stop tracing and send the trace files. */
+    public static final int CTRL_TRACE_STOP = 'S';
+    /**
+     * BONUS-PartD, phone to glasses: the sender options, followed by one ASCII digit '0'-'3'
+     * (bit 0 = adaptive bitrate, bit 1 = age-based drops). A digit is not a control byte, so
+     * glasses builds without the options read both bytes and ignore them.
+     */
+    public static final int CTRL_OPTIONS = 'O';
+    public static final int OPTION_ADAPTIVE_BITRATE = 1;
+    public static final int OPTION_AGE_DROPS = 2;
     public static final int PING_INTERVAL_MS = 1000;
 
     public static final int HEADER_SIZE = 28;
@@ -183,5 +205,50 @@ public final class Protocol {
         byte[] fixed = Arrays.copyOf(sps, sps.length + DEFAULT_BASELINE_PPS.length);
         System.arraycopy(DEFAULT_BASELINE_PPS, 0, fixed, sps.length, DEFAULT_BASELINE_PPS.length);
         return fixed;
+    }
+
+    /** The bytes of a {@link #CTRL_TRACE_START} message for {@code label}. */
+    public static byte[] encodeTraceStart(String label) {
+        byte[] utf8 = label.getBytes(StandardCharsets.UTF_8);
+        StringBuilder b = new StringBuilder().append((char) CTRL_TRACE_START);
+        b.append(String.format(java.util.Locale.US, "%04x", utf8.length));
+        for (byte x : utf8) b.append(String.format(java.util.Locale.US, "%02x", x & 0xff));
+        return b.toString().getBytes(StandardCharsets.US_ASCII);
+    }
+
+    /** Reads the label of a {@link #CTRL_TRACE_START} message whose first byte was already read. */
+    public static String readTraceStart(DataInputStream in) throws IOException {
+        int n = Integer.parseInt(readAscii(in, 4), 16);
+        String hex = readAscii(in, 2 * n);
+        byte[] utf8 = new byte[n];
+        for (int i = 0; i < n; i++) utf8[i] = (byte) Integer.parseInt(hex.substring(2 * i, 2 * i + 2), 16);
+        return new String(utf8, StandardCharsets.UTF_8);
+    }
+
+    private static String readAscii(DataInputStream in, int n) throws IOException {
+        byte[] b = new byte[n];
+        in.readFully(b);
+        return new String(b, StandardCharsets.US_ASCII);
+    }
+
+    /** The two bytes of a {@link #CTRL_OPTIONS} message. */
+    public static byte[] encodeOptions(boolean adaptiveBitrate, boolean ageDrops) {
+        int bits = (adaptiveBitrate ? OPTION_ADAPTIVE_BITRATE : 0) | (ageDrops ? OPTION_AGE_DROPS : 0);
+        return new byte[] {(byte) CTRL_OPTIONS, (byte) ('0' + bits)};
+    }
+
+    /** Reads the option bits of a {@link #CTRL_OPTIONS} message whose first byte was already read. */
+    public static int readOptions(DataInputStream in) throws IOException {
+        int d = in.readUnsignedByte() - '0';
+        if (d < 0 || d > 3) throw new IOException("bad options byte");
+        return d;
+    }
+
+    /** A {@link #TYPE_TRACE_FILE} packet. */
+    public static Packet traceFile(String name, byte[] contents) {
+        byte[] head = (name + "\n").getBytes(StandardCharsets.UTF_8);
+        byte[] payload = Arrays.copyOf(head, head.length + contents.length);
+        System.arraycopy(contents, 0, payload, head.length, contents.length);
+        return new Packet(TYPE_TRACE_FILE, 0, 0, 0, System.currentTimeMillis() * 1000, payload);
     }
 }

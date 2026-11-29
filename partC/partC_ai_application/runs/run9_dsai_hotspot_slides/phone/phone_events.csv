@@ -1,0 +1,36 @@
+t_ms,event,seq,detail
+1793650836414,trace_start,0,run9_dsai_hotspot_slides
+1793650842521,snap_received,1,auto 83965
+1793650842938,slide_checked,1,NEW sent
+1793650845211,notes_start,1,
+1793650845211,first_delta,1,
+1793650846516,notes_done,1,
+1793650850454,snap_received,2,auto 79673
+1793650850694,slide_checked,2,NEW sent
+1793650852634,notes_start,2,
+1793650852635,first_delta,2,
+1793650853853,notes_done,2,
+1793650866425,snap_received,3,auto 80455
+1793650866697,slide_checked,3,NEW sent
+1793650868994,notes_start,3,
+1793650868994,first_delta,3,
+1793650870336,notes_done,3,
+1793650885359,snap_received,4,auto 86381
+1793650885723,slide_checked,4,NEW sent
+1793650887921,notes_start,4,
+1793650887922,first_delta,4,
+1793650888586,snap_received,5,auto 85177
+1793650888897,slide_checked,5,UPDATED sent
+1793650889383,notes_done,4,
+1793650891831,slide_checked,5,UPDATED skipped
+1793650896596,snap_received,6,auto 83445
+1793650896877,slide_checked,6,NEW sent
+1793650898910,notes_start,6,
+1793650898910,first_delta,6,
+1793650900422,notes_done,6,
+1793650912372,snap_received,7,auto 83591
+1793650912600,slide_checked,7,NEW sent
+1793650915162,notes_start,7,
+1793650915162,first_delta,7,
+1793650916212,notes_done,7,
+1793650936700,trace_stop,0,

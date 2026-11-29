@@ -1,0 +1,5 @@
+wall_us,event,detail
+1795116843679000,trace_start,run10_partD_dsai_out_hotspot
+1795116843680000,options,adaptive_bitrate=on age_drops=on
+1795116969803000,glasses_trace_missing,glasses not connected
+1795116969803000,trace_stop,

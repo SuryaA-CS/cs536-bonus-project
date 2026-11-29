@@ -1,0 +1,44 @@
+{
+  "name": "run1_home_wifi",
+  "kind": "video",
+  "app": "SG Stream",
+  "started_local": "2026-11-12 21:52:40",
+  "started_utc": "2026-11-13T02:52:40Z",
+  "started_ms": 1794538360607,
+  "phone": "Google Pixel 9 Pro (Android 17)",
+  "network_at_start": {
+    "transport": "wifi",
+    "down_kbps_estimate": 69193,
+    "up_kbps_estimate": 150659,
+    "signal_strength": -62,
+    "wifi_rssi_dbm": -62,
+    "wifi_link_mbps": 816,
+    "wifi_frequency_mhz": 5560
+  },
+  "recorded_by": "Evaluation app (on the phone)",
+  "stopped_local": "2026-11-12 21:54:01",
+  "stopped_utc": "2026-11-13T02:54:01Z",
+  "duration_s": 81.1,
+  "network_at_stop": {
+    "transport": "wifi",
+    "down_kbps_estimate": 69193,
+    "up_kbps_estimate": 150659,
+    "signal_strength": -58,
+    "wifi_rssi_dbm": -58,
+    "wifi_link_mbps": 864,
+    "wifi_frequency_mhz": 5560
+  },
+  "files": [
+    "phone\/phone_frames.csv",
+    "phone\/phone_events.csv",
+    "phone\/phone_downlink.csv",
+    "phone\/phone_display.csv",
+    "glasses\/glass_downlink.csv",
+    "glasses\/glass_events.csv",
+    "logs\/glass_logcat.txt",
+    "glasses\/glass_stats.csv",
+    "logs\/phone_logcat.txt"
+  ],
+  "warnings": [],
+  "headline": "2311 frames over 77 s, 1993 kbps"
+}

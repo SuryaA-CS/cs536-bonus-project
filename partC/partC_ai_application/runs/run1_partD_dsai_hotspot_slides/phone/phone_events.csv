@@ -1,0 +1,15 @@
+t_ms,event,seq,detail
+1795119712755,trace_start,0,run1_partD_dsai_hotspot_slides
+1795119712755,settings,0,model=claude-opus-5-5 threads=off compress=off smooth=off
+1795119717833,snap_received,1,auto 98970
+1795119718101,slide_checked,1,NEW sent
+1795119719099,notes_start,1,
+1795119719100,first_delta,1,
+1795119720305,notes_done,1,
+1795119721118,snap_received,2,auto 138224
+1795119721280,slide_checked,2,NO_SLIDE skipped
+1795119726138,snap_received,3,auto 131196
+1795119726275,slide_checked,3,NO_SLIDE skipped
+1795119734106,snap_received,4,auto 130762
+1795119734285,slide_checked,4,NO_SLIDE skipped
+1795119737054,trace_stop,0,

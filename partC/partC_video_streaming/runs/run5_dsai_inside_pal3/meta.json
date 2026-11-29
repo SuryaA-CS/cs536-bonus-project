@@ -1,0 +1,44 @@
+{
+  "name": "run5_dsai_inside_pal3",
+  "kind": "video",
+  "app": "SA-ZL Video Stream",
+  "started_local": "2026-11-18 14:44:21",
+  "started_utc": "2026-11-18T19:44:21Z",
+  "started_ms": 1795031061365,
+  "phone": "Google Pixel 9 Pro (Android 17)",
+  "network_at_start": {
+    "transport": "wifi",
+    "down_kbps_estimate": 47964,
+    "up_kbps_estimate": 6902,
+    "signal_strength": -60,
+    "wifi_rssi_dbm": -60,
+    "wifi_link_mbps": 1134,
+    "wifi_frequency_mhz": 6295
+  },
+  "recorded_by": "SA-ZL Evaluation app (on the phone)",
+  "stopped_local": "2026-11-18 14:45:45",
+  "stopped_utc": "2026-11-18T19:45:45Z",
+  "duration_s": 83.7,
+  "network_at_stop": {
+    "transport": "wifi",
+    "down_kbps_estimate": 47964,
+    "up_kbps_estimate": 6902,
+    "signal_strength": -73,
+    "wifi_rssi_dbm": -73,
+    "wifi_link_mbps": 720,
+    "wifi_frequency_mhz": 7015
+  },
+  "files": [
+    "phone\/phone_frames.csv",
+    "phone\/phone_events.csv",
+    "phone\/phone_downlink.csv",
+    "phone\/phone_display.csv",
+    "glasses\/glass_downlink.csv",
+    "glasses\/glass_events.csv",
+    "logs\/glass_logcat.txt",
+    "glasses\/glass_stats.csv",
+    "logs\/phone_logcat.txt"
+  ],
+  "warnings": [],
+  "headline": "2411 frames over 80 s, 1988 kbps"
+}

@@ -15,6 +15,7 @@ Only the Python standard library is needed (ffplay for --play).
 
 import argparse
 import csv
+import json
 import os
 import re
 import socket
@@ -96,14 +97,50 @@ def ping_loop(sock, stop):
             return
 
 
-def read_exact(sock, n):
+class DeadlineReached(Exception):
+    """--duration elapsed while waiting for data."""
+
+
+def read_exact(sock, n, deadline=None):
+    """Reads n bytes. The socket has a short timeout so --duration is honoured even if the
+    stream stalls or never starts (deadline is in local_us() seconds)."""
     buf = bytearray()
     while len(buf) < n:
-        chunk = sock.recv(n - len(buf))
+        try:
+            chunk = sock.recv(n - len(buf))
+        except socket.timeout:
+            if deadline is not None and local_us() / 1e6 >= deadline:
+                raise DeadlineReached()
+            continue
         if not chunk:
             raise ConnectionError("phone closed the connection")
         buf += chunk
     return bytes(buf)
+
+
+def connect(host, port, deadline, retry_until):
+    """Connects and reads the stream's magic. Retries every second until retry_until (local_us()
+    seconds; None = one attempt), e.g. while the phone app is still starting."""
+    while True:
+        try:
+            sock = socket.create_connection((host, port), timeout=10)
+            sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+            sock.settimeout(1.0)
+            if read_exact(sock, 4, deadline) != MAGIC:
+                sock.close()
+                sys.exit("error: unexpected data from phone (wrong port?)")
+            return sock
+        except (OSError, ConnectionError):
+            if retry_until is None or local_us() / 1e6 >= retry_until:
+                raise
+            time.sleep(1.0)
+
+
+def write_summary(path, summary):
+    if path:
+        with open(path, "w") as f:
+            json.dump(summary, f, indent=2)
+        print(f"summary: {path}")
 
 
 def find_phone_serial():
@@ -145,19 +182,47 @@ def main():
     ap.add_argument("--duration", type=float, default=0, help="stop after this many seconds (0 = forever)")
     ap.add_argument("--stall-ms", type=float, default=200,
                     help="inter-frame gap counted as a stall (default 200 ms)")
+    ap.add_argument("--out-dir", metavar="DIR",
+                    help="experiment run folder: writes DIR/laptop_frames.csv, laptop_summary.json, "
+                         "laptop_clock.csv and laptop_events.csv")
+    ap.add_argument("--connect-retry", type=float, default=0, metavar="S",
+                    help="keep retrying the first connection for up to S seconds")
+    ap.add_argument("--reconnect", action="store_true",
+                    help="reconnect (and keep recording) when the connection drops, until stopped")
     args = ap.parse_args()
+    summary_path = None
+    if args.out_dir:
+        os.makedirs(args.out_dir, exist_ok=True)
+        args.trace = os.path.join(args.out_dir, "laptop_frames.csv")
+        summary_path = os.path.join(args.out_dir, "laptop_summary.json")
 
     host = args.host
     if host is None:
         adb_forward(args.port)
         host = "127.0.0.1"
 
-    sock = socket.create_connection((host, args.port), timeout=10)
-    sock.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
-    sock.settimeout(None)
-    if read_exact(sock, 4) != MAGIC:
-        sys.exit("error: unexpected data from phone (wrong port?)")
+    wall_start = local_us() / 1e6
+    deadline = wall_start + args.duration if args.duration else None
+    events_file = None
+    if args.out_dir:
+        events_file = open(os.path.join(args.out_dir, "laptop_events.csv"), "w", newline="")
+        events_file.write("wall_us,event,detail\n")
+
+    def event(name, detail=""):
+        if events_file:
+            csv.writer(events_file).writerow([int(time.time() * 1e6), name, detail])
+            events_file.flush()
+
+    retry_until = wall_start + args.connect_retry if args.connect_retry else None
+    try:
+        sock = connect(host, args.port, deadline, retry_until)
+    except (OSError, ConnectionError, DeadlineReached, KeyboardInterrupt) as e:
+        print(f"error: could not connect to {host}:{args.port}: {e!r}")
+        event("connect_failed", repr(e))
+        write_summary(summary_path, {"status": "connect_failed", "error": repr(e), "host": host})
+        sys.exit(2)
     print(f"connected to {host}:{args.port}")
+    event("connected", f"{host}:{args.port}")
     clock = ClockSync()
     stop = threading.Event()
     sock.sendall(HEADER.pack(TYPE_PING, 0, 0, 0, 0, local_us(), 0))
@@ -172,10 +237,15 @@ def main():
         writer.writerow(["recv_mono_us", "recv_phone_clock_us", "type", "seq", "keyframe", "bytes",
                          "pts_us", "capture_wall_us", "capture_to_laptop_ms"])
         print(f"trace: {path}")
+    # Every clock-sync exchange, so analysis can refit the clock mapping over the whole run.
+    clock_file = clock_writer = None
+    if args.out_dir:
+        clock_file = open(os.path.join(args.out_dir, "laptop_clock.csv"), "w", newline="")
+        clock_writer = csv.writer(clock_file)
+        clock_writer.writerow(["send_mono_us", "phone_recv_wall_us", "recv_mono_us"])
     save = open(args.save, "wb") if args.save else None
     player = start_ffplay() if args.play else None
 
-    wall_start = local_us() / 1e6
     start = None  # first timestamp in the clock used for intervals
     window_start = start
     win_frames = win_bytes = 0
@@ -185,16 +255,36 @@ def main():
     last_seq = None
     last_arrival = None
     max_gap_ms = 0.0
+    status = "ok"
+    all_lat = []
     print("   t(s)    fps    kbps  lat(ms)  maxgap(ms)  lost  stalls")
     try:
         while True:
-            ptype, flags, _, seq, pts_us, wall_us, length = HEADER.unpack(read_exact(sock, HEADER.size))
-            payload = read_exact(sock, length)
+            try:
+                ptype, flags, _, seq, pts_us, wall_us, length = HEADER.unpack(read_exact(sock, HEADER.size, deadline))
+                payload = read_exact(sock, length, None)
+            except (ConnectionError, OSError) as e:
+                if not args.reconnect:
+                    raise ConnectionError(str(e)) from e
+                # Keep recording across the outage: the gap shows up as a stall, the event as a failure.
+                print(f"connection lost ({e}); reconnecting...", flush=True)
+                event("disconnected", str(e))
+                stop.set()
+                sock.close()
+                sock = connect(host, args.port, None, float("inf"))  # until it works or Ctrl+C
+                print(f"reconnected to {host}:{args.port}", flush=True)
+                event("reconnected", f"{host}:{args.port}")
+                stop = threading.Event()
+                sock.sendall(HEADER.pack(TYPE_PING, 0, 0, 0, 0, local_us(), 0))
+                threading.Thread(target=ping_loop, args=(sock, stop), daemon=True).start()
+                continue
             now_us = local_us()
 
             if ptype == TYPE_PONG:
                 old_b = clock.b
                 clock.add(pts_us, wall_us, now_us)
+                if clock_writer:
+                    clock_writer.writerow([pts_us, wall_us, now_us])
                 # Re-anchor the interval timeline at the new rate (keeps durations continuous).
                 if start is not None:
                     scale = clock.b / old_b
@@ -233,6 +323,7 @@ def main():
                 win_bytes += length
                 if latency_ms is not None:
                     win_lat.append(latency_ms)
+                    all_lat.append(latency_ms)
                 if last_seq is not None and seq > last_seq + 1:
                     lost += seq - last_seq - 1
                 last_seq = seq
@@ -259,9 +350,12 @@ def main():
             if args.duration and local_us() / 1e6 - wall_start >= args.duration:
                 break
     except KeyboardInterrupt:
-        pass
+        status = "interrupted"
+    except DeadlineReached:
+        pass  # --duration elapsed while waiting for data
     except ConnectionError as e:
         print(f"connection ended: {e}")
+        status = "connection_lost"
     finally:
         last_now = local_us() * clock.b / 1e6
         elapsed = max(1e-6, last_now - (start if start is not None else last_now))
@@ -271,9 +365,28 @@ def main():
         if clock.synced:
             print(f"laptop<->phone rtt {clock.rtt_us / 1000:.1f} ms (last ping); "
                   f"laptop clock rate vs phone: {(clock.b - 1) * 100:+.2f}% corrected")
+        if status == "ok" and total_frames == 0:
+            status = "no_frames"
+        lat_sorted = sorted(all_lat)
+        write_summary(summary_path, {
+            "status": status,
+            "elapsed_s": round(elapsed, 3),
+            "frames": total_frames,
+            "fps": round(total_frames / elapsed, 2),
+            "kbps": round(total_bytes * 8 / elapsed / 1000, 1),
+            "lost_frames": lost,
+            "stalls": stalls,
+            "stall_threshold_ms": args.stall_ms,
+            "max_gap_ms": round(max_gap_ms, 1),
+            "latency_ms_median": round(lat_sorted[len(lat_sorted) // 2], 1) if lat_sorted else None,
+            "laptop_phone_rtt_ms": round(clock.rtt_us / 1000, 1) if clock.synced else None,
+            "laptop_clock_rate_correction_pct": round((clock.b - 1) * 100, 3) if clock.synced else None,
+            "host": host,
+        })
         stop.set()
         sock.close()
-        for f in (trace_file, save):
+        event("stopped", status)
+        for f in (trace_file, save, clock_file, events_file):
             if f:
                 f.close()
         if player:

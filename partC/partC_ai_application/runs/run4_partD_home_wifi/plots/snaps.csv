@@ -1,0 +1,1 @@
+id,seq,trigger,kind,status,t_rel_s,snap_to_word_ms,voice_to_word_ms,voice_recording_s,claude_ttft_ms,stage_capture_ms,stage_compress_ms,stage_upload_ms,stage_slide_check_ms,stage_transcribe_ms,stage_claude_ms,stage_display_ms,error

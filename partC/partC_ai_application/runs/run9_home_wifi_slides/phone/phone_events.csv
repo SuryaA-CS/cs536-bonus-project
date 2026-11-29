@@ -1,0 +1,88 @@
+t_ms,event,seq,detail
+1795148198480,trace_start,0,run9_home_wifi_slides
+1795148198480,settings,0,model=claude-opus-5-5 threads=off compress=off smooth=off
+1795148202579,snap_received,1,auto 99993
+1795148202792,slide_checked,1,NEW sent
+1795148205396,notes_start,1,
+1795148205397,first_delta,1,
+1795148205605,snap_received,2,auto 97179
+1795148205975,slide_checked,2,NEW sent
+1795148206411,notes_done,1,
+1795148207062,notes_start,2,
+1795148207062,first_delta,2,
+1795148208538,notes_done,2,
+1795148209970,snap_received,3,auto 99743
+1795148210239,slide_checked,3,UPDATED sent
+1795148211625,notes_start,3,
+1795148211625,first_delta,3,
+1795148211717,notes_done,3,
+1795148217143,snap_received,4,auto 100484
+1795148217419,slide_checked,4,NEW sent
+1795148218087,notes_start,4,
+1795148218087,first_delta,4,
+1795148219592,notes_done,4,
+1795148222078,snap_received,5,auto 109921
+1795148222352,slide_checked,5,NEW sent
+1795148223619,slide_checked,5,NEW skipped
+1795148230198,snap_received,6,auto 112287
+1795148230459,slide_checked,6,NEW sent
+1795148231389,notes_start,6,
+1795148231390,first_delta,6,
+1795148232571,notes_done,6,
+1795148235356,snap_received,7,auto 105387
+1795148235685,slide_checked,7,NEW sent
+1795148236864,notes_start,7,
+1795148236864,first_delta,7,
+1795148237778,notes_done,7,
+1795148243446,snap_received,8,auto 102254
+1795148243732,slide_checked,8,NEW sent
+1795148244810,notes_start,8,
+1795148244811,first_delta,8,
+1795148245032,notes_done,8,
+1795148260184,snap_received,9,auto 108049
+1795148260429,slide_checked,9,NEW sent
+1795148261153,notes_start,9,
+1795148261153,first_delta,9,
+1795148263211,notes_done,9,
+1795148267138,snap_received,10,auto 102305
+1795148267402,slide_checked,10,NEW sent
+1795148268496,notes_start,10,
+1795148268497,first_delta,10,
+1795148269774,notes_done,10,
+1795148272262,snap_received,11,auto 105486
+1795148272536,slide_checked,11,UPDATED sent
+1795148273793,slide_checked,11,UPDATED skipped
+1795148276676,snap_received,12,auto 94634
+1795148276890,slide_checked,12,NEW sent
+1795148278104,slide_checked,12,NEW skipped
+1795148281535,snap_received,13,auto 98295
+1795148281938,slide_checked,13,NEW sent
+1795148282605,notes_start,13,
+1795148282606,first_delta,13,
+1795148283565,notes_done,13,
+1795148289662,snap_received,14,auto 98397
+1795148289924,slide_checked,14,UPDATED sent
+1795148291006,slide_checked,14,UPDATED skipped
+1795148305803,snap_received,15,auto 110118
+1795148306129,slide_checked,15,NEW sent
+1795148307384,slide_checked,15,NEW skipped
+1795148309088,snap_received,16,auto 110283
+1795148309364,slide_checked,16,NEW sent
+1795148310464,slide_checked,16,NEW skipped
+1795148314436,snap_received,17,auto 103206
+1795148314724,slide_checked,17,NEW sent
+1795148315773,notes_start,17,
+1795148315774,first_delta,17,
+1795148316766,notes_done,17,
+1795148318989,snap_received,18,auto 102225
+1795148319212,slide_checked,18,NEW sent
+1795148320384,slide_checked,18,NEW skipped
+1795148321882,snap_received,19,auto 101702
+1795148322143,slide_checked,19,NEW sent
+1795148323311,slide_checked,19,NEW skipped
+1795148329683,snap_received,20,auto 103414
+1795148329924,slide_checked,20,NEW sent
+1795148331127,slide_checked,20,NEW skipped
+1795148332569,snap_received,21,auto 101695
+1795148332803,slide_checked,21,SAME skipped
+1795148335014,trace_stop,0,

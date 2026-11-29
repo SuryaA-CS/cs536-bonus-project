@@ -1,0 +1,3 @@
+# logcat dumps get large; the traces, metrics, notes and plots are kept
+*/runs/*/logs/
+__pycache__/

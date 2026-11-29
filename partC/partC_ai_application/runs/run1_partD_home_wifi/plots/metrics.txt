@@ -1,0 +1,68 @@
+run1_partD_home_wifi
+  run                          run1_partD_home_wifi
+  started                      2026-11-19 17:48:45
+  duration_s                   137.600
+  snaps                        28
+  manual_snaps                 0
+  auto_snaps                   28
+  voice_requests               0
+  noted_snaps                  11
+  skipped_snaps                16
+  errors                       0
+  clock_offset_ms              1597.000
+  clock_rtt_ms                 9.000
+  glasses_trace                1
+  skipped_same                 10
+  skipped_back                 2
+  skipped_no_slide             0
+  snap_to_word_n               11
+  snap_to_word_median_ms       2041.000
+  snap_to_word_mean_ms         2028.909
+  snap_to_word_p95_ms          2552.500
+  snap_to_word_min_ms          1614.000
+  snap_to_word_max_ms          2651.000
+  manual_snap_to_word_n        0
+  auto_snap_to_word_n          11
+  auto_snap_to_word_median_ms  2041.000
+  auto_snap_to_word_mean_ms    2028.909
+  auto_snap_to_word_p95_ms     2552.500
+  auto_snap_to_word_min_ms     1614.000
+  auto_snap_to_word_max_ms     2651.000
+  voice_to_word_n              0
+  voice_snap_to_word_n         0
+  claude_ttft_n                15
+  claude_ttft_median_ms        1362.000
+  claude_ttft_mean_ms          1321.933
+  claude_ttft_p95_ms           1769.300
+  claude_ttft_min_ms           838.000
+  claude_ttft_max_ms           1798.000
+  stage_capture_median_ms      177.000
+  stage_compress_median_ms     58.000
+  stage_upload_median_ms       82.000
+  stage_slide_check_median_ms  270.000
+  stage_claude_median_ms       1326.000
+  stage_display_median_ms      165.000
+  voice_failed                 0
+  error_rate                   0.000
+  input_tokens                 60
+  output_tokens                1805
+  cache_read_tokens            109116
+  cache_write_tokens           18922
+  cost_usd                     0.076
+  model                        Sonnet 5.5
+  threads                      on
+  thread_off_n                 0
+  thread_create_n              5
+  thread_continue_n            10
+  thread_replay_n              0
+  thread_unthreaded_n          0
+  compress                     on
+  smooth                       on
+  photo_kb_median              98.509
+  upload_kb_median             34.989
+  compress_ms_median           58.000
+  request_kb_median            47.000
+  request_kb_mean              135.067
+
+Notes:
+10s per slide, 2 min total, 3 go backs, 0 skipped, 0 repeats

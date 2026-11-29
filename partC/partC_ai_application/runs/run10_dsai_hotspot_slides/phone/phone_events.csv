@@ -1,0 +1,55 @@
+t_ms,event,seq,detail
+1793650973296,trace_start,0,run10_dsai_hotspot_slides
+1793650976979,snap_received,1,auto 83234
+1793650977356,slide_checked,1,NEW sent
+1793650980386,notes_start,1,
+1793650980386,first_delta,1,
+1793650980999,snap_received,2,auto 80095
+1793650981212,slide_checked,2,NEW sent
+1793650982354,notes_done,1,
+1793650982965,snap_received,3,auto 86613
+1793650983239,slide_checked,3,NEW sent
+1793650984797,slide_checked,2,NEW skipped
+1793650987246,slide_checked,3,NEW skipped
+1793650991911,snap_received,4,auto 88174
+1793650992211,slide_checked,4,NEW sent
+1793650993915,snap_received,5,auto 87155
+1793650994233,slide_checked,5,NEW sent
+1793650995057,notes_start,4,
+1793650995058,first_delta,4,
+1793650996208,notes_done,4,
+1793651001617,snap_received,6,auto 85511
+1793651001868,slide_checked,6,NEW sent
+1793651006210,slide_checked,5,NEW skipped
+1793651008531,snap_received,7,auto 83248
+1793651008759,slide_checked,7,NEW sent
+1793651009198,notes_start,6,
+1793651009198,first_delta,6,
+1793651010471,notes_done,6,
+1793651013421,snap_received,8,auto 76476
+1793651013655,slide_checked,8,NEW sent
+1793651015015,slide_checked,7,NEW skipped
+1793651017686,notes_start,8,
+1793651017687,first_delta,8,
+1793651018144,snap_received,9,auto 80482
+1793651018341,slide_checked,9,UPDATED sent
+1793651019020,notes_done,8,
+1793651021761,slide_checked,9,UPDATED skipped
+1793651022088,snap_received,10,auto 78587
+1793651022333,slide_checked,10,NO_SLIDE skipped
+1793651029595,snap_received,11,auto 84001
+1793651029821,slide_checked,11,NEW sent
+1793651035978,notes_start,11,
+1793651035980,first_delta,11,
+1793651037443,notes_done,11,
+1793651045726,snap_received,12,auto 84198
+1793651045965,slide_checked,12,SAME skipped
+1793651060149,snap_received,13,auto 80703
+1793651060292,slide_checked,13,NO_SLIDE skipped
+1793651064675,snap_received,14,auto 80862
+1793651064884,slide_checked,14,NO_SLIDE skipped
+1793651069137,snap_received,15,auto 81201
+1793651069382,slide_checked,15,BACK skipped
+1793651072456,snap_received,16,auto 80549
+1793651072676,slide_checked,16,SAME skipped
+1793651073859,trace_stop,0,

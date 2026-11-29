@@ -77,4 +77,41 @@ public class ProtocolTest {
         assertEquals(8554, Protocol.parseBeacon(Protocol.beacon(8554)));
         assertEquals(-1, Protocol.parseBeacon("something else"));
     }
+
+    @Test
+    public void traceStartRoundTripsAndOldGlassesIgnoreIt() throws java.io.IOException {
+        String label = "run1_PAL3.0_KHP-é";
+        byte[] msg = Protocol.encodeTraceStart(label);
+        assertEquals(Protocol.CTRL_TRACE_START, msg[0]);
+        for (int i = 1; i < msg.length; i++) { // only lowercase hex after the first byte
+            assertTrue((msg[i] >= '0' && msg[i] <= '9') || (msg[i] >= 'a' && msg[i] <= 'f'));
+        }
+        DataInputStream in = new DataInputStream(
+                new ByteArrayInputStream(java.util.Arrays.copyOfRange(msg, 1, msg.length)));
+        assertEquals(label, Protocol.readTraceStart(in));
+    }
+
+    @Test
+    public void traceFilePacketCarriesNameAndContents() {
+        Packet p = Protocol.traceFile("glass_stats.csv", "a,b\n1,2\n".getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        assertEquals(Protocol.TYPE_TRACE_FILE, p.type);
+        assertEquals("glass_stats.csv\na,b\n1,2\n",
+                new String(p.payload, java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    @Test
+    public void optionsRoundTripAndAreNotControlBytes() throws java.io.IOException {
+        for (int bits = 0; bits < 4; bits++) {
+            byte[] msg = Protocol.encodeOptions((bits & 1) != 0, (bits & 2) != 0);
+            assertEquals(2, msg.length);
+            assertEquals(Protocol.CTRL_OPTIONS, msg[0]);
+            // Older glasses read the digit as a (unknown, ignored) control byte.
+            int digit = msg[1];
+            assertTrue(digit != Protocol.CTRL_REQUEST_KEYFRAME && digit != Protocol.CTRL_HEARTBEAT
+                    && digit != Protocol.CTRL_PONG && digit != Protocol.CTRL_TRACE_START
+                    && digit != Protocol.CTRL_TRACE_STOP && digit != Protocol.CTRL_OPTIONS);
+            java.io.DataInputStream in = new java.io.DataInputStream(new java.io.ByteArrayInputStream(msg, 1, 1));
+            assertEquals(bits, Protocol.readOptions(in));
+        }
+    }
 }

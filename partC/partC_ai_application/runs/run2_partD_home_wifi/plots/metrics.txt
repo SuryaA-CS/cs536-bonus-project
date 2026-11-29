@@ -1,0 +1,42 @@
+run2_partD_home_wifi
+  run                          run2_partD_home_wifi
+  started                      2026-11-19 17:52:15
+  duration_s                   66.500
+  snaps                        0
+  manual_snaps                 0
+  auto_snaps                   0
+  voice_requests               0
+  noted_snaps                  0
+  skipped_snaps                0
+  errors                       0
+  clock_offset_ms              None
+  clock_rtt_ms                 None
+  glasses_trace                0
+  skipped_same                 0
+  skipped_back                 0
+  skipped_no_slide             0
+  snap_to_word_n               0
+  manual_snap_to_word_n        0
+  auto_snap_to_word_n          0
+  voice_to_word_n              0
+  voice_snap_to_word_n         0
+  claude_ttft_n                0
+  voice_failed                 0
+  error_rate                   None
+  input_tokens                 0
+  output_tokens                0
+  cache_read_tokens            0
+  cache_write_tokens           0
+  cost_usd                     0
+  model                        
+  threads                      
+  thread_off_n                 0
+  thread_create_n              0
+  thread_continue_n            0
+  thread_replay_n              0
+  thread_unthreaded_n          0
+  compress                     
+  smooth                       on
+
+Notes:
+N/A

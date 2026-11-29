@@ -58,6 +58,11 @@ public class MainActivity extends Activity {
         super.onNewIntent(intent);
         // "am start" with new extras while running: restart with the new settings.
         setIntent(intent);
+        if (intent.getBooleanExtra("trace_stop", false)) {
+            // Part C run finished: stop streaming so the trace files are closed cleanly.
+            stopStreaming();
+            return;
+        }
         if (visible) {
             stopStreaming();
             startStreaming();
@@ -95,6 +100,7 @@ public class MainActivity extends Activity {
 
     private void startStreaming() {
         if (streamer != null) return;
+        RememberedPhone.applyIntent(this, getIntent()); // --es host / --ez forget_host
         StreamConfig config = StreamConfig.fromIntent(getIntent());
         streamer = new GlassStreamer(this, config, state -> ui.post(this::refresh));
         try {
@@ -131,15 +137,24 @@ public class MainActivity extends Activity {
 
     private RateMeter.Rate lastRate;
 
+    /** BONUS-PartD: the options in effect (only shown when one is on). */
+    private static String partD(GlassStreamer s) {
+        if (!s.adaptiveBitrate() && !s.ageDrops()) return "";
+        StringBuilder b = new StringBuilder("\nPart D:");
+        if (s.adaptiveBitrate()) b.append(String.format(Locale.US, " adaptive %d kbps", s.targetBitrate() / 1000));
+        if (s.ageDrops()) b.append(String.format(Locale.US, "  age drops %d", s.droppedAge()));
+        return b.toString();
+    }
+
     private void refresh() {
         GlassStreamer s = streamer;
         if (s == null) return;
         double fps = lastRate == null ? 0 : lastRate.perSecond;
         double kbps = lastRate == null ? 0 : lastRate.bitsPerSecond / 1000;
         status.setText(String.format(Locale.US,
-                "SMART GLASS STREAM\n\n%s\nphone: %s\nvideo: %s\nsent:  %.0f fps  %.0f kbps\nrtt:   %s%s\ndropped: %d (network)  %d (encoder busy)",
+                "SMART GLASS STREAM\n\n%s\nphone: %s\nvideo: %s\nsent:  %.0f fps  %.0f kbps\nrtt:   %s%s\ndropped: %d (network)  %d (encoder busy)%s",
                 s.state(), s.target(), s.resolution(), fps, kbps,
                 s.rttMs() < 0 ? "-" : s.rttMs() + " ms", s.clockSynced() ? "  (clock synced)" : "",
-                s.droppedFrames(), s.skippedCaptures()));
+                s.droppedFrames(), s.skippedCaptures(), partD(s)));
     }
 }

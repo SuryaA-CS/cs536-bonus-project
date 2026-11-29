@@ -1,0 +1,16 @@
+{
+  "run": "run10_partD_dsai_out_hotspot",
+  "started": "2026-11-19 14:34:03",
+  "duration_s": 126.3,
+  "stall_threshold_ms": 200.0,
+  "up_frames": 0,
+  "display_frames": 0,
+  "down_received": 0,
+  "up_disconnects": 0,
+  "up_downtime_s": 0.0,
+  "bitrate_changes": 0,
+  "disconnects": 0,
+  "stream_lost": 0,
+  "failures": 0,
+  "failed": 1
+}

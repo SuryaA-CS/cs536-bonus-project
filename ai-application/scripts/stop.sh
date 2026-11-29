@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Close SG Notes on both devices.
+# Close SA-ZL AI Notes on both devices.
 if [[ "${BASH_SOURCE[0]}" != "$0" ]]; then
     echo "Run this script, don't source it:  ${BASH_SOURCE[0]}" >&2
     return 1

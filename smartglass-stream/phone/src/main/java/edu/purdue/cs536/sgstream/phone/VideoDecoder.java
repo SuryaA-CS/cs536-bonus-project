@@ -32,6 +32,9 @@ final class VideoDecoder {
     private final Listener listener;
     private final ArrayBlockingQueue<Packet> frames = new ArrayBlockingQueue<>(30);
     private final RateMeter renderMeter = new RateMeter();
+    /** Part C: frames queued into the codec, by presentation time, until they are shown. */
+    private final java.util.Map<Long, Packet> inFlight = new java.util.HashMap<>();
+    private final java.util.function.Supplier<edu.purdue.cs536.sgstream.protocol.TraceLog> displayLog;
 
     private volatile Surface surface;
     private volatile StreamInfo info;
@@ -40,8 +43,10 @@ final class VideoDecoder {
     private volatile boolean running;
     private Thread thread;
 
-    VideoDecoder(Listener listener) {
+    /** @param displayLog where to log each frame shown on screen (null when not tracing) */
+    VideoDecoder(Listener listener, java.util.function.Supplier<edu.purdue.cs536.sgstream.protocol.TraceLog> displayLog) {
         this.listener = listener;
+        this.displayLog = displayLog;
     }
 
     void start() {
@@ -130,6 +135,8 @@ final class VideoDecoder {
                         buf.clear();
                         buf.put(p.payload);
                         codec.queueInputBuffer(in, 0, p.payload.length, p.ptsUs, 0);
+                        if (inFlight.size() > 120) inFlight.clear(); // frames the codec dropped
+                        inFlight.put(p.ptsUs, p);
                     } else {
                         needKeyFrame = true; // dropped input; resync to avoid artifacts
                     }
@@ -138,6 +145,7 @@ final class VideoDecoder {
                 while ((out = codec.dequeueOutputBuffer(outInfo, 0)) >= 0) {
                     codec.releaseOutputBuffer(out, true);
                     renderMeter.add(outInfo.size);
+                    logShown(inFlight.remove(outInfo.presentationTimeUs));
                 }
             } catch (IllegalStateException e) {
                 Log.w(TAG, "decoder error, recreating", e);
@@ -146,6 +154,19 @@ final class VideoDecoder {
             }
         }
         release(codec);
+    }
+
+    /**
+     * Part C playback trace: a frame released to the screen (it appears at the next display
+     * refresh). Latency from capture uses the glasses' timestamp in the phone's clock.
+     */
+    private void logShown(Packet p) {
+        edu.purdue.cs536.sgstream.protocol.TraceLog log = displayLog.get();
+        if (log == null || p == null) return;
+        long now = System.currentTimeMillis() * 1000;
+        boolean synced = p.isClockSynced();
+        log.row(now, p.seq, p.ptsUs, p.wallClockUs, synced ? 1 : 0,
+                synced ? String.format(java.util.Locale.US, "%.1f", (now - p.wallClockUs) / 1000.0) : "");
     }
 
     private static MediaCodec create(Surface surface, StreamInfo info, byte[] csd) throws Exception {

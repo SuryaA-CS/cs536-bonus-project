@@ -1,0 +1,6 @@
+wall_us,event,detail
+1795030846198000,trace_start,run3_dsai_inside_pal3
+1795030846198000,options,adaptive_bitrate=off age_drops=off
+1795030846198000,glasses_already_connected,10.186.15.134
+1795030945879000,glasses_trace_received,
+1795030945879000,trace_stop,

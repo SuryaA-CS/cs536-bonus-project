@@ -17,18 +17,23 @@ import edu.purdue.cs536.sgstream.protocol.Protocol;
 
 /**
  * Finds the phone: an explicit host from the config wins; otherwise wait for the phone's
- * UDP beacon; otherwise fall back to the Wi-Fi gateway (the phone when the glasses are on
- * its hotspot).
+ * UDP beacon; otherwise try the {@link RememberedPhone remembered address} (networks without
+ * broadcast between devices, e.g. PAL3.0) and the Wi-Fi gateway (the phone when the glasses are
+ * on its hotspot), alternating between the two until one works.
  */
 final class PhoneLocator {
     private static final String TAG = "SGS.PhoneLocator";
     private static final int BEACON_WAIT_MS = 3000;
 
+    private final Context context;
     private final WifiManager wifi;
     private final StreamConfig config;
+    /** Without a beacon: try the remembered address next (else the gateway). */
+    private boolean preferRemembered = true;
 
     PhoneLocator(Context context, StreamConfig config) {
-        this.wifi = (WifiManager) context.getApplicationContext().getSystemService(Context.WIFI_SERVICE);
+        this.context = context.getApplicationContext();
+        this.wifi = (WifiManager) this.context.getSystemService(Context.WIFI_SERVICE);
         this.config = config;
     }
 
@@ -39,9 +44,22 @@ final class PhoneLocator {
         }
         InetSocketAddress fromBeacon = listenForBeacon();
         if (fromBeacon != null) return new Result(fromBeacon, "beacon");
+        String remembered = RememberedPhone.get(context);
         InetAddress gateway = wifiGateway();
+        if (remembered != null && (preferRemembered || gateway == null)) {
+            return new Result(new InetSocketAddress(remembered, config.port), "remembered");
+        }
         if (gateway != null) return new Result(new InetSocketAddress(gateway, config.port), "gateway");
         return null;
+    }
+
+    /**
+     * After an attempt: keep using whichever of the remembered address and the gateway reached
+     * the phone; switch to the other after a failure.
+     */
+    void report(Result result, boolean reached) {
+        if ("remembered".equals(result.source)) preferRemembered = reached;
+        else if ("gateway".equals(result.source)) preferRemembered = !reached;
     }
 
     private InetSocketAddress listenForBeacon() {

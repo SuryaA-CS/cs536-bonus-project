@@ -1,0 +1,99 @@
+wall_us,event,detail
+1795115835393000,trace_start,run3_partD_dsai_out_hotspot
+1795115835395000,options,adaptive_bitrate=off age_drops=off
+1795115835396000,options,adaptive_bitrate=on age_drops=on
+1795115837782000,bitrate,1400000 congested: rtt 200 ms (base 19)
+1795115840286000,bitrate,1560000 stable
+1795115840788000,bitrate,1092000 congested: rtt 276 ms (base 6)
+1795115841790000,bitrate,764400 congested: rtt 299 ms (base 6)
+1795115844296000,bitrate,924400 stable
+1795115845300000,bitrate,1084400 stable
+1795115846303000,bitrate,1244400 stable
+1795115847319000,bitrate,1404400 stable
+1795115848322000,bitrate,1564400 stable
+1795115849324000,bitrate,1724400 stable
+1795115850326000,bitrate,1884400 stable
+1795115850833000,bitrate,1319080 congested: rtt 135 ms (base 6)
+1795115853338000,bitrate,1479080 stable
+1795115854342000,bitrate,1639080 stable
+1795115855345000,bitrate,1799080 stable
+1795115856352000,bitrate,1959080 stable
+1795115857354000,bitrate,2000000 stable
+1795115859274000,state,disconnected: Socket closed 10.210.25.184:8554 (beacon)
+1795115860275000,state,looking for phone 10.210.25.184:8554 (beacon)
+1795115863280000,state,connecting 10.186.102.120:8554 (remembered)
+1795115863296000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795115864298000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795115867305000,state,connecting 10.186.102.120:8554 (remembered)
+1795115867313000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795115868314000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795115871321000,state,connecting 10.186.102.120:8554 (remembered)
+1795115871330000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795115872333000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795115872731000,state,connecting 10.210.25.184:8554 (beacon)
+1795115872754000,bitrate,2000000 reconnected
+1795115872758000,state,streaming 10.210.25.184:8554 (beacon)
+1795115880377000,bitrate,1400000 congested: rtt 178 ms (base 5)
+1795115881381000,bitrate,979999 congested: queue 283 ms
+1795115881563000,age_drop,"13 frames, oldest 466 ms old"
+1795115883890000,bitrate,1139999 stable
+1795115884893000,bitrate,1299999 stable
+1795115885895000,bitrate,1459999 stable
+1795115886904000,bitrate,1619999 stable
+1795115887907000,bitrate,1779999 stable
+1795115888910000,bitrate,1939999 stable
+1795115889912000,bitrate,2000000 stable
+1795115891782000,state,disconnected: Software caused connection abort 10.210.25.184:8554 (beacon)
+1795115892785000,state,looking for phone 10.210.25.184:8554 (beacon)
+1795115895792000,state,connecting 10.186.102.120:8554 (remembered)
+1795115895807000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795115896808000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795115897873000,state,connecting 10.210.25.184:8554 (beacon)
+1795115897895000,bitrate,2000000 reconnected
+1795115897896000,state,streaming 10.210.25.184:8554 (beacon)
+1795115898420000,bitrate,1400000 congested: rtt 139 ms (base 5)
+1795115900925000,bitrate,1560000 stable
+1795115901927000,bitrate,1720000 stable
+1795115902929000,bitrate,1880000 stable
+1795115903931000,bitrate,2000000 stable
+1795115907443000,bitrate,1400000 congested: rtt 166 ms (base 8)
+1795115909949000,bitrate,1560000 stable
+1795115910951000,bitrate,1720000 stable
+1795115911955000,bitrate,1880000 stable
+1795115912959000,bitrate,2000000 stable
+1795115913309000,age_drop,"8 frames, oldest 308 ms old"
+1795115913461000,bitrate,1400000 congested: frames dropped
+1795115915966000,bitrate,1560000 stable
+1795115916971000,bitrate,1720000 stable
+1795115917974000,bitrate,1880000 stable
+1795115918977000,bitrate,1241169 congested: rtt 119 ms (base 4)
+1795115920982000,bitrate,1401169 stable
+1795115921984000,bitrate,1561169 stable
+1795115922988000,bitrate,1721169 stable
+1795115923991000,bitrate,1881169 stable
+1795115924993000,bitrate,2000000 stable
+1795115930502000,bitrate,521469 congested: queue 266 ms
+1795115930678000,age_drop,"12 frames, oldest 443 ms old"
+1795115931325000,state,disconnected: Socket closed 10.210.25.184:8554 (beacon)
+1795115932326000,state,looking for phone 10.210.25.184:8554 (beacon)
+1795115935331000,state,connecting 10.186.102.120:8554 (remembered)
+1795115935350000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795115936351000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795115939208000,state,connecting 10.210.25.184:8554 (beacon)
+1795115939223000,bitrate,521469 reconnected
+1795115939223000,state,streaming 10.210.25.184:8554 (beacon)
+1795115939517000,bitrate,365028 congested: frames dropped
+1795115941018000,bitrate,255519 congested: rtt 308 ms (base 9)
+1795115943023000,bitrate,415519 stable
+1795115944025000,bitrate,575519 stable
+1795115945028000,bitrate,735519 stable
+1795115946030000,bitrate,895519 stable
+1795115947032000,bitrate,626863 congested: rtt 206 ms (base 7)
+1795115949035000,bitrate,786863 stable
+1795115949541000,bitrate,550804 congested: queue 265 ms
+1795115949634000,age_drop,"10 frames, oldest 363 ms old"
+1795115952046000,bitrate,710804 stable
+1795115953049000,bitrate,870804 stable
+1795115954052000,bitrate,1030804 stable
+1795115955055000,bitrate,1190804 stable
+1795115955285000,trace_stop,

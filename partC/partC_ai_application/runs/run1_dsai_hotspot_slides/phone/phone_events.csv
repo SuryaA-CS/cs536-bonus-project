@@ -1,0 +1,70 @@
+t_ms,event,seq,detail
+1793648958217,trace_start,0,run1_dsai_hotspot_slides
+1793648962468,snap_received,1,auto 74134
+1793648962879,slide_checked,1,NEW sent
+1793648967487,snap_received,2,auto 76460
+1793648967655,notes_start,1,
+1793648967656,first_delta,1,
+1793648967700,slide_checked,2,NEW sent
+1793648969469,notes_done,1,
+1793648971223,snap_received,3,auto 72263
+1793648971386,slide_checked,3,NO_SLIDE skipped
+1793648971653,slide_checked,2,NEW skipped
+1793648974045,snap_received,4,auto 84969
+1793648974309,slide_checked,4,NEW sent
+1793648977190,snap_received,5,auto 83884
+1793648977442,slide_checked,5,SAME skipped
+1793648977607,notes_start,4,
+1793648977607,first_delta,4,
+1793648979150,notes_done,4,
+1793648985254,snap_received,6,auto 76467
+1793648985511,slide_checked,6,NEW sent
+1793648988448,notes_start,6,
+1793648988449,first_delta,6,
+1793648990023,notes_done,6,
+1793648993549,snap_received,7,auto 77093
+1793648993857,slide_checked,7,SAME skipped
+1793648996974,snap_received,8,auto 79242
+1793648997258,slide_checked,8,NEW sent
+1793648999332,notes_start,8,
+1793648999332,first_delta,8,
+1793649000983,notes_done,8,
+1793649007561,snap_received,9,auto 79523
+1793649007844,slide_checked,9,NEW sent
+1793649009512,notes_start,9,
+1793649009513,first_delta,9,
+1793649009598,snap_received,10,auto 81239
+1793649009856,slide_checked,10,SAME skipped
+1793649011102,notes_done,9,
+1793649012298,snap_received,11,auto 80160
+1793649012559,slide_checked,11,SAME skipped
+1793649018995,snap_received,12,auto 81169
+1793649019258,slide_checked,12,NEW sent
+1793649020737,notes_start,12,
+1793649020737,first_delta,12,
+1793649022263,notes_done,12,
+1793649027242,snap_received,13,auto 85183
+1793649027524,slide_checked,13,NEW sent
+1793649029534,notes_start,13,
+1793649029534,first_delta,13,
+1793649030931,notes_done,13,
+1793649035742,snap_received,14,auto 81839
+1793649035989,slide_checked,14,NEW sent
+1793649037693,notes_start,14,
+1793649037693,first_delta,14,
+1793649039779,notes_done,14,
+1793649044643,snap_received,15,auto 82473
+1793649044919,slide_checked,15,SAME skipped
+1793649053866,snap_received,16,auto 83599
+1793649054192,slide_checked,16,NEW sent
+1793649055883,notes_start,16,
+1793649055884,first_delta,16,
+1793649057707,notes_done,16,
+1793649061211,snap_received,17,auto 81835
+1793649061441,slide_checked,17,NEW sent
+1793649068747,notes_start,17,
+1793649068747,first_delta,17,
+1793649070263,notes_done,17,
+1793649077358,snap_received,18,auto 83135
+1793649077664,slide_checked,18,SAME skipped
+1793649093037,trace_stop,0,

@@ -1,0 +1,6 @@
+wall_us,event,detail
+1794538536551000,trace_start,run3_home_wifi
+1794538538073000,glasses_connected,192.168.4.47
+1794538538075000,stream_info,1280x720@30 2000kbps (sprd Air2)
+1794538610823000,glasses_trace_received,
+1794538610824000,trace_stop,

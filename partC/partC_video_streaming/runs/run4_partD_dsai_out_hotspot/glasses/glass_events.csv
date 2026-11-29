@@ -1,0 +1,40 @@
+wall_us,event,detail
+1795116050517000,trace_start,run4_partD_dsai_out_hotspot
+1795116050518000,options,adaptive_bitrate=off age_drops=off
+1795116050519000,options,adaptive_bitrate=on age_drops=on
+1795116050901000,bitrate,905991 congested: frames dropped
+1795116052904000,bitrate,1065991 stable
+1795116053906000,bitrate,1225991 stable
+1795116054913000,bitrate,1385991 stable
+1795116055915000,bitrate,1545991 stable
+1795116056659000,state,disconnected: Socket closed 10.210.25.184:8554 (beacon)
+1795116057661000,state,looking for phone 10.210.25.184:8554 (beacon)
+1795116060667000,state,connecting 10.210.25.184:8554 (gateway)
+1795116063673000,state,disconnected: failed to connect to /10.210.25.184 (port 8554) from /10.210.25.132 (port 60946) after 3000ms 10.210.25.184:8554 (gateway)
+1795116064674000,state,looking for phone 10.210.25.184:8554 (gateway)
+1795116067689000,state,connecting 10.186.102.120:8554 (remembered)
+1795116070696000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /10.210.25.132 (port 38360) after 3000ms 10.186.102.120:8554 (remembered)
+1795116071698000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795116074703000,state,connecting 10.210.25.184:8554 (gateway)
+1795116074999000,bitrate,1545991 reconnected
+1795116075000000,state,streaming 10.210.25.184:8554 (gateway)
+1795116075424000,bitrate,1705991 stable
+1795116076427000,bitrate,1865991 stable
+1795116077431000,bitrate,2000000 stable
+1795116078434000,bitrate,1400000 congested: rtt 120 ms (base 6)
+1795116080937000,bitrate,1560000 stable
+1795116081939000,bitrate,1720000 stable
+1795116082941000,bitrate,1880000 stable
+1795116083947000,bitrate,2000000 stable
+1795116111982000,bitrate,1343772 congested: rtt 357 ms (base 4)
+1795116114485000,bitrate,1503772 stable
+1795116115488000,bitrate,1663772 stable
+1795116116491000,bitrate,1823772 stable
+1795116117493000,bitrate,1276640 congested: rtt 470 ms (base 5)
+1795116119495000,bitrate,1436640 stable
+1795116120499000,bitrate,1596640 stable
+1795116121504000,bitrate,1756640 stable
+1795116122005000,bitrate,1229648 congested: rtt 164 ms (base 5)
+1795116124508000,bitrate,1389648 stable
+1795116125510000,bitrate,684587 congested: rtt 351 ms (base 6)
+1795116126271000,trace_stop,

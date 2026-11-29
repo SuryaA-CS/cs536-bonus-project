@@ -1,0 +1,32 @@
+metric,unit,n,mean,median,std,min,max,p5,p95
+Runs,count,10,,10,,,,,
+Failed runs (no video reached the phone),count,10,,1,,,,,
+Minutes of video,min,9,,10.347,,,,,
+Uplink throughput (glasses → phone),kbps,9,2111.1004,2053.6816,292.0065,1582.313,2583.8373,1745.3571,2544.3201
+Downlink throughput (phone → glasses),kbps,9,0.1497,0.1498,0.0037,0.1419,0.1557,0.1441,0.1543
+Uplink frame rate,fps,9,30.2964,30.0429,0.484,29.6397,31.1628,29.7816,30.9922
+Displayed frame rate on the phone,fps,9,30.1323,30.0033,0.4401,29.6582,31.167,29.7019,30.831
+Capture → phone latency (median),ms,9,73.4278,57.9,46.361,55.5,196.9,55.54,143.38
+Capture → phone latency (p95),ms,9,427.3139,181.7,522.0813,133.95,1694.96,139.622,1347.416
+Capture → shown on the phone (median),ms,9,94.5667,79.1,48.2127,74.5,222.9,74.94,167.3
+Capture → shown on the phone (p95),ms,9,453.5089,207.7,536.2867,161.65,1756.12,167.094,1400.856
+Phone → glasses latency (median),ms,9,4.2778,3.0,3.2988,2.5,13.0,2.7,9.4
+Glasses ↔ phone RTT (median),ms,9,35.2778,13.5,59.9803,8.0,194.0,8.8,128.0
+Uplink jitter (RFC 3550),ms,9,23.9344,23.4642,5.6465,19.0749,37.8324,19.2587,32.6765
+Playback jitter (RFC 3550),ms,9,23.7625,23.2982,5.3673,19.3774,37.0302,19.4459,31.9754
+Uplink stalls per minute,stalls/min,9,15.9082,12.8068,14.4495,5.1486,52.9857,5.3828,38.8519
+Playback stalls per minute,stalls/min,9,15.4045,11.6359,14.0347,5.0189,51.1402,5.0744,38.0563
+Uplink stalled share of time,fraction,9,0.0937,0.0603,0.1191,0.0201,0.4041,0.0211,0.2826
+Playback stalled share of time,fraction,9,0.091,0.0535,0.1161,0.0201,0.3932,0.0202,0.2763
+Uplink longest gap,ms,9,616.5556,482.0,417.4081,269.0,1480.0,273.0,1340.0
+Downlink longest silence,ms,9,1053.8889,1002.0,125.4476,1001.0,1380.0,1001.0,1262.8
+Frames dropped before sending,fraction,9,0.0077,0.0,0.016,0.0,0.0436,0.0,0.0365
+Phone decode + display delay (median),ms,9,21.1389,20.8,2.1012,18.9,26.0,19.14,24.6
+Disconnects per run,count,9,0.2222,0.0,0.441,0.0,1.0,0.0,1.0
+Failures per run (disconnects + stream lost),count,9,0.2222,0.0,0.441,0.0,1.0,0.0,1.0
+Encoder target bitrate (mean; Part D adaptive bitrate),kbps,0,,,,,,,
+Frames dropped for age (Part D),count,0,,,,,,,
+Time disconnected or lost,s,9,0.2216,0.0,0.4399,0.0,1.028,0.0,1.0032
+"Capture → phone latency, all frames",ms,18755,144.1469,59.5,372.7057,-344.1,5290.7,44.07,404.94
+"Capture → shown on the phone, all frames",ms,18632,155.6465,80.3,328.4227,-271.1,5134.0,60.5,399.59
+"Phone → glasses latency, all messages",ms,616,18.8563,3.5,48.12,-2.0,456.0,1.5,119.0

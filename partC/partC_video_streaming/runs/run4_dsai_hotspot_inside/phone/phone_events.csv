@@ -1,0 +1,5 @@
+wall_us,event,detail
+1793747274994000,trace_start,run4_dsai_hotspot_inside
+1793747278044000,glasses_connected,10.40.0.141
+1793747278047000,stream_info,1280x720@30 2000kbps (INMO Air2)
+1793747338766000,trace_stop,

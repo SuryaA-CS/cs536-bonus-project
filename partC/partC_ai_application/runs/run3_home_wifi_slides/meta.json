@@ -1,0 +1,14 @@
+{
+  "name": "run3_home_wifi_slides",
+  "kind": "ai",
+  "app": "SG Notes",
+  "started_local": "2026-11-02 17:51:41",
+  "stopped_local": "2026-11-02 17:53:52",
+  "duration_s": 131,
+  "phone_serial": "56161FDAP001RM",
+  "glasses_serial": "192.168.4.25:5555",
+  "warnings": [
+    "recovered by hand: the save request after 'Stop recording' was lost, so the phone and glasses logcat for this run are missing"
+  ],
+  "headline": "25 snaps (0 voice) \u00b7 snap\u2192first word 1.8 s \u00b7 voice\u2192first word - \u00b7 skipped 17 \u00b7 errors 0"
+}

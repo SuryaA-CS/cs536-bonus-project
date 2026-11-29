@@ -1,0 +1,5 @@
+id,seq,trigger,kind,status,t_rel_s,snap_to_word_ms,voice_to_word_ms,voice_recording_s,claude_ttft_ms,stage_capture_ms,stage_compress_ms,stage_upload_ms,stage_slide_check_ms,stage_transcribe_ms,stage_claude_ms,stage_display_ms,error
+1,1,auto,NEW,done,3.661,2424.0,,,581.0,185.0,,459.25,268.0,,999.0,512.75,
+2,2,auto,NO_SLIDE,skipped,7.228,,,,,172.0,,190.25,162.0,,,,
+3,3,auto,NO_SLIDE,skipped,12.264,,,,,167.0,,179.25,137.0,,,,
+4,4,auto,NO_SLIDE,skipped,20.295,,,,,200.0,,83.25,179.0,,,,

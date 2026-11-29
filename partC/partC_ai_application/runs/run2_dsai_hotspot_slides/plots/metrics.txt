@@ -1,0 +1,60 @@
+run2_dsai_hotspot_slides
+  run                          run2_dsai_hotspot_slides
+  started                      2026-11-02 11:54:05
+  duration_s                   130.900
+  snaps                        18
+  manual_snaps                 0
+  auto_snaps                   18
+  voice_requests               0
+  noted_snaps                  11
+  skipped_snaps                7
+  errors                       0
+  clock_offset_ms              4889.500
+  clock_rtt_ms                 11.000
+  glasses_trace                1
+  skipped_same                 4
+  skipped_back                 1
+  skipped_no_slide             0
+  snap_to_word_n               11
+  snap_to_word_median_ms       2928.000
+  snap_to_word_mean_ms         3153.000
+  snap_to_word_p95_ms          4760.500
+  snap_to_word_min_ms          2133.000
+  snap_to_word_max_ms          5498.000
+  manual_snap_to_word_n        0
+  auto_snap_to_word_n          11
+  auto_snap_to_word_median_ms  2928.000
+  auto_snap_to_word_mean_ms    3153.000
+  auto_snap_to_word_p95_ms     4760.500
+  auto_snap_to_word_min_ms     2133.000
+  auto_snap_to_word_max_ms     5498.000
+  voice_to_word_n              0
+  voice_snap_to_word_n         0
+  claude_ttft_n                13
+  claude_ttft_median_ms        1402.000
+  claude_ttft_mean_ms          1529.846
+  claude_ttft_p95_ms           2442.600
+  claude_ttft_min_ms           1108.000
+  claude_ttft_max_ms           2730.000
+  stage_capture_median_ms      192.500
+  stage_upload_median_ms       320.500
+  stage_slide_check_median_ms  274.000
+  stage_claude_median_ms       1473.000
+  stage_display_median_ms      202.500
+  voice_failed                 0
+  error_rate                   0.000
+  input_tokens                 52
+  output_tokens                1940
+  cache_read_tokens            142802
+  cache_write_tokens           29384
+  cost_usd                     0.214
+  model                        Opus 5.5
+  threads                      
+  thread_off_n                 0
+  thread_create_n              0
+  thread_continue_n            0
+  thread_replay_n              0
+  thread_unthreaded_n          0
+
+Notes:
+10s per slide, 2:10 minutes, 2 go backs, 0 skipped slides, 1 repeated

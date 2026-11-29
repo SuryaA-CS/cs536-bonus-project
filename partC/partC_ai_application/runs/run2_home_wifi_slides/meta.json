@@ -1,0 +1,15 @@
+{
+  "name": "run2_home_wifi_slides",
+  "kind": "ai",
+  "app": "SG Notes",
+  "started_local": "2026-11-02 17:42:56",
+  "started_utc": "2026-11-03T01:42:56+00:00",
+  "phone_serial": "56161FDAP001RM",
+  "glasses_serial": "192.168.4.25:5555",
+  "warnings": [],
+  "stopped_local": "2026-11-02 17:45:04",
+  "duration_s": 127.3,
+  "laptop_ssid": "SuryaWifi",
+  "phone_wifi": "Wifi is connected to \"SuryaWifi\"",
+  "headline": "21 snaps (0 voice) \u00b7 snap\u2192first word 1.8 s \u00b7 voice\u2192first word - \u00b7 skipped 10 \u00b7 errors 0"
+}

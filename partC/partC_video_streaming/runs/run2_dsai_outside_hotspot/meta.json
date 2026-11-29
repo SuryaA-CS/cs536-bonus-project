@@ -1,0 +1,15 @@
+{
+  "name": "run2_dsai_outside_hotspot",
+  "kind": "video",
+  "app": "SG Stream",
+  "started_local": "2026-11-10 11:08:19",
+  "started_utc": "2026-11-10T19:08:19+00:00",
+  "phone_serial": "56161FDAP001RM",
+  "glasses_serial": "10.132.111.132:5555",
+  "warnings": [],
+  "stopped_local": "2026-11-10 11:09:37",
+  "duration_s": 73.6,
+  "laptop_ssid": "Pixel_1320",
+  "phone_wifi": "",
+  "headline": "up 2204 kbps \u00b7 latency 57 ms (shown 78 ms) \u00b7 stalls 14 / 13 \u00b7 disconnects 0"
+}

@@ -1,0 +1,47 @@
+{
+  "name": "run7_partD_home_wifi",
+  "kind": "ai",
+  "app": "SA-ZL AI Notes",
+  "started_local": "2026-11-19 18:20:34",
+  "started_utc": "2026-11-19T23:20:34Z",
+  "started_ms": 1795130434616,
+  "phone": "Google Pixel 9 Pro (Android 17)",
+  "network_at_start": {
+    "transport": "wifi",
+    "down_kbps_estimate": 68281,
+    "up_kbps_estimate": 150659,
+    "signal_strength": -65,
+    "wifi_rssi_dbm": -65,
+    "wifi_link_mbps": 816,
+    "wifi_frequency_mhz": 5560
+  },
+  "recorded_by": "SA-ZL Evaluation app (on the phone)",
+  "part_d_options": {
+    "model": "claude-sonnet-5-5",
+    "threads": true,
+    "compress": true,
+    "smooth": true
+  },
+  "stopped_local": "2026-11-19 18:22:38",
+  "stopped_utc": "2026-11-19T23:22:38Z",
+  "duration_s": 124,
+  "network_at_stop": {
+    "transport": "wifi",
+    "down_kbps_estimate": 68281,
+    "up_kbps_estimate": 150659,
+    "signal_strength": -63,
+    "wifi_rssi_dbm": -63,
+    "wifi_link_mbps": 864,
+    "wifi_frequency_mhz": 5560
+  },
+  "files": [
+    "phone\/phone_events.csv",
+    "glasses\/glasses_events.csv",
+    "glasses\/glasses_clock.csv",
+    "logs\/glasses_logcat.txt",
+    "phone\/snaps.csv",
+    "logs\/phone_logcat.txt"
+  ],
+  "warnings": [],
+  "headline": "18 snaps (0 voice), 9 skipped, 0 errors"
+}

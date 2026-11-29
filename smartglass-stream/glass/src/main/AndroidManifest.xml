@@ -12,7 +12,9 @@
 
     <application
         android:allowBackup="false"
-        android:label="SG Stream (Glass)"
+        android:label="SA-ZL Video Stream"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.NoActionBar.Fullscreen">
         <activity
             android:name=".MainActivity"

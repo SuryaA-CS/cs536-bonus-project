@@ -1,0 +1,7 @@
+wall_us,event,detail
+1795031736214000,trace_start,run7_dsai_inside_pal3
+1795031736214000,options,adaptive_bitrate=off age_drops=off
+1795031736432000,glasses_connected,10.186.15.134
+1795031736433000,stream_info,1280x720@30 2000kbps (sprd Air2)
+1795031858618000,glasses_trace_received,
+1795031858619000,trace_stop,

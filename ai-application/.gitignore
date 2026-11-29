@@ -11,5 +11,3 @@ __pycache__/
 # Recorded traces / streams from laptop/sgstream_client.py
 traces/
 *.h264
-# Device addresses remembered by scripts/wifi-adb.sh
-scripts/.wifi-devices

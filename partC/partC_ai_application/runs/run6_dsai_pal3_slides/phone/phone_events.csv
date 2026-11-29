@@ -1,0 +1,64 @@
+t_ms,event,seq,detail
+1795029010182,trace_start,0,run6_dsai_pal3_slides
+1795029010182,settings,0,model=claude-opus-5-5 threads=off compress=off
+1795029021534,snap_received,1,auto 129004
+1795029021740,slide_checked,1,NEW sent
+1795029022576,notes_start,1,
+1795029022577,first_delta,1,
+1795029024313,notes_done,1,
+1795029028144,snap_received,2,auto 137235
+1795029028358,slide_checked,2,NEW sent
+1795029028965,notes_start,2,
+1795029028966,first_delta,2,
+1795029031087,notes_done,2,
+1795029033569,snap_received,3,auto 138551
+1795029033863,slide_checked,3,UPDATED sent
+1795029036786,notes_start,3,
+1795029036787,first_delta,3,
+1795029036835,snap_received,4,auto 130204
+1795029037021,notes_done,3,
+1795029037066,slide_checked,4,SAME skipped
+1795029043800,snap_received,5,auto 98331
+1795029043958,slide_checked,5,NO_SLIDE skipped
+1795029048977,snap_received,6,auto 121541
+1795029049183,slide_checked,6,NO_SLIDE skipped
+1795029056986,snap_received,7,auto 124859
+1795029057155,slide_checked,7,NO_SLIDE skipped
+1795029066854,snap_received,8,auto 129557
+1795029067028,slide_checked,8,NO_SLIDE skipped
+1795029073501,snap_received,9,auto 137950
+1795029073740,slide_checked,9,NEW sent
+1795029074689,notes_start,9,
+1795029074690,first_delta,9,
+1795029076336,notes_done,9,
+1795029081513,snap_received,10,auto 128484
+1795029081661,slide_checked,10,NEW sent
+1795029082510,notes_start,10,
+1795029082510,first_delta,10,
+1795029083990,notes_done,10,
+1795029094702,snap_received,11,auto 136338
+1795029094879,slide_checked,11,NEW sent
+1795029095676,notes_start,11,
+1795029095677,first_delta,11,
+1795029097001,notes_done,11,
+1795029102790,snap_received,12,auto 132217
+1795029103030,slide_checked,12,NEW sent
+1795029103763,notes_start,12,
+1795029103763,first_delta,12,
+1795029105531,notes_done,12,
+1795029108538,snap_received,13,auto 120095
+1795029108699,slide_checked,13,NO_SLIDE skipped
+1795029115175,snap_received,14,auto 106668
+1795029115322,slide_checked,14,NO_SLIDE skipped
+1795029120293,snap_received,15,auto 67933
+1795029120412,slide_checked,15,NO_SLIDE skipped
+1795029123401,snap_received,16,auto 94080
+1795029123576,slide_checked,16,NEW sent
+1795029124905,slide_checked,16,NEW skipped
+1795029130023,snap_received,17,auto 102526
+1795029130259,slide_checked,17,BACK skipped
+1795029132984,snap_received,18,auto 119176
+1795029133219,slide_checked,18,SAME skipped
+1795029137200,snap_received,19,auto 113560
+1795029137378,slide_checked,19,SAME skipped
+1795029140678,trace_stop,0,

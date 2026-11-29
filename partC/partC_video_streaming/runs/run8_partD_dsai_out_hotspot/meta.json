@@ -1,0 +1,36 @@
+{
+  "name": "run8_partD_dsai_out_hotspot",
+  "kind": "video",
+  "app": "SA-ZL Video Stream",
+  "started_local": "2026-11-19 14:29:24",
+  "started_utc": "2026-11-19T19:29:24Z",
+  "started_ms": 1795116564624,
+  "phone": "Google Pixel 9 Pro (Android 17)",
+  "network_at_start": {
+    "transport": "cellular",
+    "down_kbps_estimate": 3827,
+    "up_kbps_estimate": 3827
+  },
+  "recorded_by": "SA-ZL Evaluation app (on the phone)",
+  "stopped_local": "2026-11-19 14:31:13",
+  "stopped_utc": "2026-11-19T19:31:13Z",
+  "duration_s": 108.4,
+  "network_at_stop": {
+    "transport": "cellular",
+    "down_kbps_estimate": 3827,
+    "up_kbps_estimate": 3827
+  },
+  "files": [
+    "phone\/phone_frames.csv",
+    "phone\/phone_events.csv",
+    "phone\/phone_downlink.csv",
+    "phone\/phone_display.csv",
+    "glasses\/glass_downlink.csv",
+    "glasses\/glass_events.csv",
+    "logs\/glass_logcat.txt",
+    "glasses\/glass_stats.csv",
+    "logs\/phone_logcat.txt"
+  ],
+  "warnings": [],
+  "headline": "2666 frames over 99 s, 1888 kbps"
+}

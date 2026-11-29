@@ -40,6 +40,11 @@ final class ClientSession {
         this.server = server;
     }
 
+    /** "framed 127.0.0.1" / "raw 10.0.0.5", for trace events. */
+    String describe() {
+        return (framed ? "framed " : "raw ") + socket.getInetAddress().getHostAddress();
+    }
+
     void start() {
         String name = "client-" + socket.getInetAddress().getHostAddress();
         Thread t = new Thread(this::writeLoop, name);

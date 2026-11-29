@@ -1,0 +1,71 @@
+wall_us,event,detail
+1795116148342000,trace_start,run5_partD_dsai_out_hotspot
+1795116148343000,options,adaptive_bitrate=off age_drops=off
+1795116148344000,options,adaptive_bitrate=on age_drops=on
+1795116150264000,state,disconnected: Software caused connection abort 10.210.25.184:8554 (gateway)
+1795116151268000,state,looking for phone 10.210.25.184:8554 (gateway)
+1795116154273000,state,connecting 10.186.102.120:8554 (remembered)
+1795116154280000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795116155281000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795116156308000,state,connecting 10.210.25.184:8554 (beacon)
+1795116156329000,bitrate,2000000 reconnected
+1795116156330000,state,streaming 10.210.25.184:8554 (beacon)
+1795116207582000,state,disconnected: Socket closed 10.210.25.184:8554 (beacon)
+1795116208583000,state,looking for phone 10.210.25.184:8554 (beacon)
+1795116211588000,state,connecting 10.186.102.120:8554 (remembered)
+1795116211603000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795116212605000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795116215614000,state,connecting 10.210.25.184:8554 (gateway)
+1795116215961000,bitrate,2000000 reconnected
+1795116215963000,state,streaming 10.210.25.184:8554 (gateway)
+1795116217380000,bitrate,1400000 congested: rtt 123 ms (base 7)
+1795116219883000,bitrate,1560000 stable
+1795116220885000,bitrate,1720000 stable
+1795116221888000,bitrate,1880000 stable
+1795116222893000,bitrate,2000000 stable
+1795116225897000,bitrate,606641 congested: queue 257 ms
+1795116225970000,age_drop,"9 frames, oldest 330 ms old"
+1795116228400000,bitrate,766641 stable
+1795116229401000,bitrate,926641 stable
+1795116230403000,bitrate,1086641 stable
+1795116231404000,bitrate,1246641 stable
+1795116232406000,bitrate,1406641 stable
+1795116233409000,bitrate,1566641 stable
+1795116233912000,bitrate,1096648 congested: rtt 144 ms (base 5)
+1795116235323000,state,disconnected: Socket closed 10.210.25.184:8554 (gateway)
+1795116236326000,state,looking for phone 10.210.25.184:8554 (gateway)
+1795116239336000,state,connecting 10.186.102.120:8554 (remembered)
+1795116239345000,state,disconnected: failed to connect to /10.186.102.120 (port 8554) from /:: (port 0) after 3000ms: connect failed: ENETUNREACH (Network is unreachable) 10.186.102.120:8554 (remembered)
+1795116240346000,state,looking for phone 10.186.102.120:8554 (remembered)
+1795116240890000,state,connecting 10.210.25.184:8554 (beacon)
+1795116241100000,bitrate,1096648 reconnected
+1795116241105000,state,streaming 10.210.25.184:8554 (beacon)
+1795116241416000,bitrate,1256648 stable
+1795116241915000,age_drop,"10 frames, oldest 374 ms old"
+1795116241917000,bitrate,857139 congested: frames dropped
+1795116242346000,age_drop,"9 frames, oldest 338 ms old"
+1795116242921000,bitrate,599997 congested: queue 545 ms
+1795116243297000,age_drop,"19 frames, oldest 922 ms old"
+1795116243454000,age_drop,"4 frames, oldest 312 ms old"
+1795116243923000,bitrate,419997 congested: frames dropped
+1795116244641000,age_drop,"12 frames, oldest 1032 ms old"
+1795116244647000,age_drop,"18 frames, oldest 638 ms old"
+1795116244924000,bitrate,293997 congested: frames dropped
+1795116245621000,age_drop,"15 frames, oldest 546 ms old"
+1795116245926000,bitrate,250000 congested: frames dropped
+1795116248432000,bitrate,410000 stable
+1795116249434000,bitrate,570000 stable
+1795116250436000,bitrate,730000 stable
+1795116251438000,bitrate,890000 stable
+1795116252439000,bitrate,1050000 stable
+1795116253440000,bitrate,1210000 stable
+1795116254441000,bitrate,1370000 stable
+1795116255444000,bitrate,958999 congested: rtt 267 ms (base 5)
+1795116257948000,bitrate,1118999 stable
+1795116258950000,bitrate,1278999 stable
+1795116259951000,bitrate,1438999 stable
+1795116260953000,bitrate,1598999 stable
+1795116261384000,age_drop,"9 frames, oldest 341 ms old"
+1795116261454000,bitrate,1119299 congested: frames dropped
+1795116263456000,bitrate,1279299 stable
+1795116264300000,trace_stop,

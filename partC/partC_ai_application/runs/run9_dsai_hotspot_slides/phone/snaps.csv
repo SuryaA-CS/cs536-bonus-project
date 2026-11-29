@@ -1,0 +1,8 @@
+session_id,seq,created_ms,trigger,status,kind,ref_seq,prompt,ocr_ms,first_token_ms,total_ms,input_tokens,output_tokens,cache_read_tokens,cache_write_tokens,notes_chars,error
+29,1,1793650842516,auto,done,NEW,0,,413,2272,3575,4,186,0,2743,430,
+29,2,1793650850450,auto,done,NEW,0,,223,1939,3155,4,132,2743,2235,346,
+29,3,1793650866422,auto,done,NEW,0,,245,2297,3637,4,137,4978,2181,394,
+29,4,1793650885354,auto,done,NEW,0,,312,2197,3657,4,206,7159,2186,491,
+29,5,1793650888582,auto,skipped,UPDATED,4,,288,2010,2442,4,10,9345,2322,11,
+29,6,1793650896591,auto,done,NEW,0,,246,2032,3541,4,167,9345,2255,493,
+29,7,1793650912369,auto,done,NEW,0,,209,2313,3608,4,174,11600,2216,407,

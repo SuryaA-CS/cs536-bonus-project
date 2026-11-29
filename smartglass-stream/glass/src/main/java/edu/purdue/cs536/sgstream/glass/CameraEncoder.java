@@ -185,6 +185,25 @@ final class CameraEncoder {
         });
     }
 
+    /**
+     * BONUS-PartD "Adaptive Bitrate": changes the encoder's target bitrate while it runs
+     * (MediaCodec.PARAMETER_KEY_VIDEO_BITRATE, Android 4.4+). Takes effect within a few frames.
+     */
+    void setBitrate(int bps) {
+        Handler h = handler;
+        if (h == null) return;
+        h.post(() -> {
+            if (codec == null || !running) return;
+            try {
+                Bundle params = new Bundle();
+                params.putInt(MediaCodec.PARAMETER_KEY_VIDEO_BITRATE, bps);
+                codec.setParameters(params);
+            } catch (IllegalStateException e) {
+                Log.w(TAG, "bitrate change failed", e);
+            }
+        });
+    }
+
     private MediaFormat buildFormat(MediaCodecInfo.CodecCapabilities caps) {
         MediaFormat format = MediaFormat.createVideoFormat(MIME, size.getWidth(), size.getHeight());
         format.setInteger(MediaFormat.KEY_COLOR_FORMAT, colorFormat);

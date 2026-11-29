@@ -4,9 +4,16 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <!-- Part C: "Stop recording" hands the run over to the SA-ZL Evaluation app. -->
+    <queries>
+        <package android:name="edu.purdue.cs536.eval" />
+    </queries>
+
     <application
         android:allowBackup="false"
-        android:label="SG Stream (Phone)"
+        android:label="SA-ZL Video Stream"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.NoActionBar">
         <activity
             android:name=".MainActivity"
@@ -18,5 +25,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Part C: hands a finished run's trace files to the SA-ZL Evaluation app (read-only grants). -->
+        <provider
+            android:name=".TraceFiles"
+            android:authorities="edu.purdue.cs536.sgstream.phone.traces"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

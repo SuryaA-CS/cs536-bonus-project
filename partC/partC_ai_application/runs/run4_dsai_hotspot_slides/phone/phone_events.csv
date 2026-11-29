@@ -1,0 +1,77 @@
+t_ms,event,seq,detail
+1793649748642,trace_start,0,run4_dsai_hotspot_slides
+1793649755330,snap_received,1,auto 77398
+1793649755740,slide_checked,1,NEW sent
+1793649758743,notes_start,1,
+1793649758744,first_delta,1,
+1793649759940,snap_received,2,auto 76158
+1793649760157,slide_checked,2,SAME skipped
+1793649760271,notes_done,1,
+1793649765091,snap_received,3,auto 78587
+1793649765273,slide_checked,3,SAME skipped
+1793649767952,snap_received,4,auto 68694
+1793649768132,slide_checked,4,NO_SLIDE skipped
+1793649773385,snap_received,5,auto 76512
+1793649773604,slide_checked,5,NEW sent
+1793649774969,notes_start,5,
+1793649774970,first_delta,5,
+1793649776063,notes_done,5,
+1793649777055,snap_received,6,auto 78732
+1793649777264,slide_checked,6,SAME skipped
+1793649780812,snap_received,7,auto 76596
+1793649781132,slide_checked,7,NEW sent
+1793649784291,notes_start,7,
+1793649784291,first_delta,7,
+1793649785042,notes_done,7,
+1793649785553,snap_received,8,auto 76731
+1793649785776,slide_checked,8,SAME skipped
+1793649793258,snap_received,9,auto 80157
+1793649793544,slide_checked,9,NEW sent
+1793649793748,snap_received,10,auto 81568
+1793649794093,slide_checked,10,UPDATED sent
+1793649795715,snap_received,11,auto 82915
+1793649795809,notes_start,9,
+1793649795810,first_delta,9,
+1793649795981,slide_checked,11,SAME skipped
+1793649797758,notes_done,9,
+1793649799907,snap_received,12,auto 81266
+1793649799909,slide_checked,10,UPDATED skipped
+1793649800132,slide_checked,12,NEW sent
+1793649801901,notes_start,12,
+1793649801902,first_delta,12,
+1793649803791,notes_done,12,
+1793649803899,snap_received,13,auto 82102
+1793649804198,slide_checked,13,NEW sent
+1793649806242,slide_checked,13,NEW skipped
+1793649807661,snap_received,14,auto 82063
+1793649807912,slide_checked,14,NEW sent
+1793649809641,notes_start,14,
+1793649809642,first_delta,14,
+1793649811226,snap_received,15,auto 81831
+1793649811265,notes_done,14,
+1793649811484,slide_checked,15,UPDATED sent
+1793649814132,slide_checked,15,UPDATED skipped
+1793649818646,snap_received,16,auto 83283
+1793649818842,slide_checked,16,NEW sent
+1793649822847,notes_start,16,
+1793649822848,first_delta,16,
+1793649824003,notes_done,16,
+1793649826951,snap_received,17,auto 83769
+1793649827157,slide_checked,17,SAME skipped
+1793649842356,snap_received,18,auto 80078
+1793649842576,slide_checked,18,NEW sent
+1793649844433,notes_start,18,
+1793649844434,first_delta,18,
+1793649845785,notes_done,18,
+1793649845881,snap_received,19,auto 78619
+1793649846198,slide_checked,19,SAME skipped
+1793649853823,snap_received,20,auto 88125
+1793649854080,slide_checked,20,NEW sent
+1793649855950,notes_start,20,
+1793649855951,first_delta,20,
+1793649857406,notes_done,20,
+1793649869991,snap_received,21,auto 87720
+1793649870258,slide_checked,21,SAME skipped
+1793649884588,snap_received,22,auto 79421
+1793649884862,slide_checked,22,BACK skipped
+1793649886313,trace_stop,0,

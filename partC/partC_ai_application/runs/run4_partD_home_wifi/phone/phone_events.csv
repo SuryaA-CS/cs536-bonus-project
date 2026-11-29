@@ -1,0 +1,4 @@
+t_ms,event,seq,detail
+1795129051807,trace_start,0,run4_partD_home_wifi
+1795129051807,settings,0,model=claude-sonnet-5-5 threads=on compress=on smooth=on
+1795129102391,trace_stop,0,

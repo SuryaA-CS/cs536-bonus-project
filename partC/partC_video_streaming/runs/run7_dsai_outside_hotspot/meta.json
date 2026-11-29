@@ -1,0 +1,36 @@
+{
+  "name": "run7_dsai_outside_hotspot",
+  "kind": "video",
+  "app": "SG Stream",
+  "started_local": "2026-11-10 15:39:55",
+  "started_utc": "2026-11-10T20:39:55Z",
+  "started_ms": 1794343195100,
+  "phone": "Google Pixel 9 Pro (Android 17)",
+  "network_at_start": {
+    "transport": "cellular",
+    "down_kbps_estimate": 3828,
+    "up_kbps_estimate": 3828
+  },
+  "recorded_by": "Evaluation app (on the phone)",
+  "stopped_local": "2026-11-10 15:41:03",
+  "stopped_utc": "2026-11-10T20:41:03Z",
+  "duration_s": 68.7,
+  "network_at_stop": {
+    "transport": "cellular",
+    "down_kbps_estimate": 3828,
+    "up_kbps_estimate": 3828
+  },
+  "files": [
+    "phone\/phone_frames.csv",
+    "phone\/phone_events.csv",
+    "phone\/phone_downlink.csv",
+    "phone\/phone_display.csv",
+    "glasses\/glass_downlink.csv",
+    "glasses\/glass_events.csv",
+    "logs\/glass_logcat.txt",
+    "glasses\/glass_stats.csv",
+    "logs\/phone_logcat.txt"
+  ],
+  "warnings": [],
+  "headline": "2017 frames over 66 s, 2181 kbps"
+}

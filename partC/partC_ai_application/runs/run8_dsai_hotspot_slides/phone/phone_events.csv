@@ -1,0 +1,64 @@
+t_ms,event,seq,detail
+1793650616708,trace_start,0,run8_dsai_hotspot_slides
+1793650620820,snap_received,1,auto 77777
+1793650621198,slide_checked,1,NEW sent
+1793650623123,notes_start,1,
+1793650623124,first_delta,1,
+1793650623815,snap_received,2,auto 78946
+1793650624067,slide_checked,2,NO_SLIDE skipped
+1793650625486,notes_done,1,
+1793650627462,snap_received,3,auto 76782
+1793650627714,slide_checked,3,NEW sent
+1793650631396,notes_start,3,
+1793650631397,first_delta,3,
+1793650633694,notes_done,3,
+1793650635410,snap_received,4,auto 83164
+1793650635716,slide_checked,4,NEW sent
+1793650637252,notes_start,4,
+1793650637253,first_delta,4,
+1793650639059,notes_done,4,
+1793650645380,snap_received,5,auto 85032
+1793650645710,slide_checked,5,NEW sent
+1793650647808,notes_start,5,
+1793650647809,first_delta,5,
+1793650649537,notes_done,5,
+1793650654148,snap_received,6,auto 84595
+1793650654479,slide_checked,6,SAME skipped
+1793650657908,snap_received,7,auto 79261
+1793650658174,slide_checked,7,BACK skipped
+1793650665704,snap_received,8,auto 70483
+1793650665933,slide_checked,8,NEW sent
+1793650667730,notes_start,8,
+1793650667731,first_delta,8,
+1793650670463,notes_done,8,
+1793650681999,snap_received,9,auto 81407
+1793650682225,slide_checked,9,NEW sent
+1793650684298,notes_start,9,
+1793650684299,first_delta,9,
+1793650685784,notes_done,9,
+1793650700398,snap_received,10,auto 78689
+1793650700728,slide_checked,10,NEW sent
+1793650702470,notes_start,10,
+1793650702470,first_delta,10,
+1793650704136,notes_done,10,
+1793650706675,snap_received,11,auto 80273
+1793650706907,slide_checked,11,NEW sent
+1793650709333,notes_start,11,
+1793650709334,first_delta,11,
+1793650710974,notes_done,11,
+1793650715282,snap_received,12,auto 82167
+1793650715515,slide_checked,12,NEW sent
+1793650717216,notes_start,12,
+1793650717217,first_delta,12,
+1793650718985,notes_done,12,
+1793650730338,snap_received,13,auto 79189
+1793650730587,slide_checked,13,NEW sent
+1793650732536,notes_start,13,
+1793650732537,first_delta,13,
+1793650733847,notes_done,13,
+1793650746938,snap_received,14,auto 78001
+1793650747146,slide_checked,14,BACK skipped
+1793650750963,snap_received,15,auto 73716
+1793650751155,slide_checked,15,NEW sent
+1793650753625,slide_checked,15,NEW skipped
+1793650755967,trace_stop,0,

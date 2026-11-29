@@ -1,0 +1,63 @@
+t_ms,event,seq,detail
+1793650419292,trace_start,0,run7_dsai_hotspot_slides
+1793650422431,snap_received,1,auto 75517
+1793650422741,slide_checked,1,NEW sent
+1793650424416,notes_start,1,
+1793650424416,first_delta,1,
+1793650425730,snap_received,2,auto 83636
+1793650426078,slide_checked,2,UPDATED sent
+1793650426318,notes_done,1,
+1793650428485,slide_checked,2,UPDATED skipped
+1793650433222,snap_received,3,auto 78809
+1793650433453,slide_checked,3,NEW sent
+1793650434537,notes_start,3,
+1793650434538,first_delta,3,
+1793650436022,notes_done,3,
+1793650441268,snap_received,4,auto 78690
+1793650441518,slide_checked,4,SAME skipped
+1793650454000,snap_received,5,auto 82451
+1793650454350,slide_checked,5,NEW sent
+1793650456099,notes_start,5,
+1793650456100,first_delta,5,
+1793650457843,notes_done,5,
+1793650462241,snap_received,6,auto 82914
+1793650462517,slide_checked,6,UPDATED sent
+1793650464191,slide_checked,6,UPDATED skipped
+1793650475233,snap_received,7,auto 80964
+1793650475448,slide_checked,7,NEW sent
+1793650476634,notes_start,7,
+1793650476634,first_delta,7,
+1793650478197,notes_done,7,
+1793650479427,snap_received,8,auto 81219
+1793650479690,slide_checked,8,NEW sent
+1793650481497,slide_checked,8,NEW skipped
+1793650482400,snap_received,9,auto 85386
+1793650482746,slide_checked,9,NEW sent
+1793650484550,notes_start,9,
+1793650484551,first_delta,9,
+1793650485707,notes_done,9,
+1793650485748,snap_received,10,auto 86115
+1793650485991,slide_checked,10,UPDATED sent
+1793650488090,slide_checked,10,UPDATED skipped
+1793650493728,snap_received,11,auto 79900
+1793650493980,slide_checked,11,NEW sent
+1793650495360,notes_start,11,
+1793650495361,first_delta,11,
+1793650497173,notes_done,11,
+1793650509444,snap_received,12,auto 69881
+1793650509667,slide_checked,12,NEW sent
+1793650510973,notes_start,12,
+1793650510974,first_delta,12,
+1793650512836,notes_done,12,
+1793650541661,snap_received,13,auto 80435
+1793650541860,slide_checked,13,NEW sent
+1793650544455,notes_start,13,
+1793650544455,first_delta,13,
+1793650545969,notes_done,13,
+1793650548973,snap_received,14,auto 69451
+1793650549231,slide_checked,14,BACK skipped
+1793650552351,snap_received,15,auto 70033
+1793650552581,slide_checked,15,SAME skipped
+1793650555992,snap_received,16,auto 66467
+1793650556178,slide_checked,16,NO_SLIDE skipped
+1793650560656,trace_stop,0,

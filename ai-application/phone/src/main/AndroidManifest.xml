@@ -2,10 +2,23 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Voice requests: the speech recognizer expects its caller to hold the mic permission. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+
+    <queries>
+        <!-- Part C: "Stop recording" hands the run over to the SA-ZL Evaluation app. -->
+        <package android:name="edu.purdue.cs536.eval" />
+        <!-- Android 11+ package visibility: lets SpeechRecognizer find Google's recognizer. -->
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="false"
-        android:label="SG Notes"
+        android:label="SA-ZL AI Notes"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher"
         android:theme="@android:style/Theme.Material.Light.NoActionBar">
         <activity
             android:name=".MainActivity"
@@ -18,5 +31,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <!-- Part C: hands a finished run's files to the SA-ZL Evaluation app (read-only grants). -->
+        <provider
+            android:name=".TraceFiles"
+            android:authorities="edu.purdue.cs536.sgai.phone.traces"
+            android:exported="false"
+            android:grantUriPermissions="true" />
     </application>
 </manifest>

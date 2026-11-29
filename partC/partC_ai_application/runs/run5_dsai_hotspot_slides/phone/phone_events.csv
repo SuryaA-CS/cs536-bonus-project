@@ -1,0 +1,71 @@
+t_ms,event,seq,detail
+1793649988486,trace_start,0,run5_dsai_hotspot_slides
+1793649992427,snap_received,1,auto 78034
+1793649992816,slide_checked,1,NEW sent
+1793649994023,notes_start,1,
+1793649994025,first_delta,1,
+1793649995306,notes_done,1,
+1793649995392,snap_received,2,auto 79314
+1793649995626,slide_checked,2,SAME skipped
+1793650003351,snap_received,3,auto 87667
+1793650003620,slide_checked,3,NEW sent
+1793650004507,notes_start,3,
+1793650004507,first_delta,3,
+1793650005930,notes_done,3,
+1793650010137,snap_received,4,auto 79170
+1793650010350,slide_checked,4,NEW sent
+1793650011471,slide_checked,4,NEW skipped
+1793650019230,snap_received,5,auto 81542
+1793650019426,slide_checked,5,NO_SLIDE skipped
+1793650025198,snap_received,6,auto 87603
+1793650025361,slide_checked,6,NO_SLIDE skipped
+1793650028046,snap_received,7,auto 86004
+1793650028250,slide_checked,7,NO_SLIDE skipped
+1793650031496,snap_received,8,auto 86034
+1793650031659,slide_checked,8,NO_SLIDE skipped
+1793650035643,snap_received,9,auto 80827
+1793650035960,slide_checked,9,NEW sent
+1793650036728,notes_start,9,
+1793650036729,first_delta,9,
+1793650038522,notes_done,9,
+1793650042757,snap_received,10,auto 87785
+1793650042972,slide_checked,10,NEW sent
+1793650043841,notes_start,10,
+1793650043842,first_delta,10,
+1793650045368,notes_done,10,
+1793650053760,snap_received,11,auto 87294
+1793650053950,slide_checked,11,SAME skipped
+1793650054757,snap_received,12,auto 82748
+1793650055121,slide_checked,12,NEW sent
+1793650056368,notes_start,12,
+1793650056368,first_delta,12,
+1793650058066,notes_done,12,
+1793650061192,snap_received,13,auto 85427
+1793650061444,slide_checked,13,SAME skipped
+1793650066067,snap_received,14,auto 85431
+1793650066437,slide_checked,14,NEW sent
+1793650067288,notes_start,14,
+1793650067288,first_delta,14,
+1793650068820,notes_done,14,
+1793650069637,snap_received,15,auto 81668
+1793650069931,slide_checked,15,SAME skipped
+1793650076904,snap_received,16,auto 80417
+1793650077177,slide_checked,16,NEW sent
+1793650078422,notes_start,16,
+1793650078422,first_delta,16,
+1793650079901,notes_done,16,
+1793650090557,snap_received,17,auto 84966
+1793650090841,slide_checked,17,NEW sent
+1793650092150,notes_start,17,
+1793650092150,first_delta,17,
+1793650093744,notes_done,17,
+1793650098513,snap_received,18,auto 80141
+1793650098744,slide_checked,18,NEW sent
+1793650099621,notes_start,18,
+1793650099621,first_delta,18,
+1793650100693,notes_done,18,
+1793650113355,snap_received,19,auto 81703
+1793650113610,slide_checked,19,BACK skipped
+1793650119920,snap_received,20,auto 78999
+1793650120184,slide_checked,20,SAME skipped
+1793650122642,trace_stop,0,

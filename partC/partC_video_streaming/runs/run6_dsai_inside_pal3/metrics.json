@@ -1,0 +1,16 @@
+{
+  "run": "run6_dsai_inside_pal3",
+  "started": "2026-11-18 14:46:13",
+  "duration_s": 33.4,
+  "stall_threshold_ms": 200.0,
+  "up_frames": 0,
+  "display_frames": 0,
+  "down_received": 0,
+  "up_disconnects": 0,
+  "up_downtime_s": 0.0,
+  "bitrate_changes": 0,
+  "disconnects": 0,
+  "stream_lost": 0,
+  "failures": 0,
+  "failed": 1
+}

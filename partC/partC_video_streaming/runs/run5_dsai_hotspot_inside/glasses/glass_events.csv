@@ -1,0 +1,7 @@
+wall_us,event,detail
+1793749195247000,trace_start,run5_dsai_hotspot_inside
+1793749195533000,encoder_started,1280x720@30 cam0
+1793749195536000,state,looking for phone
+1793749195768000,state,connecting 10.40.0.173:8554 (beacon)
+1793749195792000,state,streaming 10.40.0.173:8554 (beacon)
+1793749255749000,trace_stop,

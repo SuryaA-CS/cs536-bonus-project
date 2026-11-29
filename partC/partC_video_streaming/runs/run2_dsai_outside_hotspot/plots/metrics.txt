@@ -1,0 +1,14 @@
+run2_dsai_outside_hotspot
+  run                          run2_dsai_outside_hotspot
+  started                      2026-11-10 11:08:19
+  duration_s                   73.600
+  stall_threshold_ms           200.000
+  up_frames                    0
+  display_frames               0
+  down_received                0
+  up_disconnects               0
+  up_downtime_s                0.000
+  disconnects                  0
+  stream_lost                  0
+  failures                     0
+  failed                       1

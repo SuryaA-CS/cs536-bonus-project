@@ -27,6 +27,7 @@ import edu.purdue.cs536.sgstream.protocol.Packet;
 import edu.purdue.cs536.sgstream.protocol.Protocol;
 import edu.purdue.cs536.sgstream.protocol.RateMeter;
 import edu.purdue.cs536.sgstream.protocol.StreamInfo;
+import edu.purdue.cs536.sgstream.protocol.TraceLog;
 
 /**
  * Accepts the glasses' stream on {@link Protocol#GLASS_INGEST_PORT}, hands frames to the
@@ -65,6 +66,19 @@ final class RelayServer {
     private volatile Packet hello;
     private volatile Packet config;
     private volatile StreamInfo streamInfo;
+    /** Part C experiment traces; null when not tracing. */
+    private volatile TraceLog frameLog;
+    private volatile TraceLog eventLog;
+    private volatile TraceLog downlinkLog;
+    private volatile TraceLog displayLog;
+    /** The trace being written (dir and label), or null; the glasses' files land here too. */
+    private volatile java.io.File traceDir;
+    private volatile String traceLabel;
+    /** BONUS-PartD sender options for the glasses (switches on the phone). */
+    private volatile boolean adaptiveBitrate;
+    private volatile boolean ageDrops;
+    /** Counted down when the glasses have sent their trace files (TRACE_DONE). */
+    private volatile java.util.concurrent.CountDownLatch glassesTraceDone;
 
     RelayServer(Listener listener) {
         this.listener = listener;
@@ -82,7 +96,90 @@ final class RelayServer {
         startThread("heartbeat", this::heartbeatLoop);
     }
 
+    /**
+     * Starts writing experiment traces to {@code dir}: phone_frames.csv (one row per frame from
+     * the glasses: the uplink), phone_downlink.csv (every control message sent to the glasses:
+     * the downlink), phone_display.csv (every frame shown on screen, written by the decoder via
+     * {@link #displayLog()}) and phone_events.csv (connections, disconnections, stream changes).
+     * The glasses are asked to trace too (now, and whenever they connect); their files come back
+     * into {@code dir} when the trace is stopped with {@link #stopTraceWithGlasses}.
+     */
+    synchronized void startTrace(java.io.File dir, String label) throws IOException {
+        stopTrace();
+        traceDir = dir;
+        traceLabel = label;
+        frameLog = TraceLog.create(dir, "phone_frames.csv",
+                "recv_wall_us,seq,keyframe,bytes,pts_us,capture_wall_us,clock_synced,capture_to_phone_ms");
+        eventLog = TraceLog.create(dir, "phone_events.csv", "wall_us,event,detail");
+        downlinkLog = TraceLog.create(dir, "phone_downlink.csv", "send_wall_us,type,bytes");
+        displayLog = TraceLog.create(dir, "phone_display.csv",
+                "shown_wall_us,seq,pts_us,capture_wall_us,clock_synced,capture_to_display_ms");
+        eventLog.event("trace_start", label);
+        eventLog.event("options", optionsText());
+        String glasses = glassAddress;
+        if (glasses != null) {
+            eventLog.event("glasses_already_connected", glasses);
+            control.execute(() -> sendTraceStart(label));
+        }
+    }
+
+    /**
+     * Stops tracing after asking the glasses for their trace files (waiting up to
+     * {@code timeoutMs} for them), then runs {@code done} on a background thread.
+     */
+    void stopTraceWithGlasses(long timeoutMs, Runnable done) {
+        java.util.concurrent.CountDownLatch latch = new java.util.concurrent.CountDownLatch(1);
+        boolean ask = traceLabel != null && glassSocket != null;
+        if (ask) {
+            glassesTraceDone = latch;
+            control.execute(() -> sendControl(Protocol.CTRL_TRACE_STOP));
+        }
+        startThread("trace-stop", () -> {
+            boolean got = false;
+            if (ask) {
+                try {
+                    got = latch.await(timeoutMs, java.util.concurrent.TimeUnit.MILLISECONDS);
+                } catch (InterruptedException ignored) {
+                }
+            }
+            traceEvent(got ? "glasses_trace_received" : "glasses_trace_missing", ask ? "" : "glasses not connected");
+            stopTrace();
+            done.run();
+        });
+    }
+
+    synchronized void stopTrace() {
+        TraceLog e = eventLog;
+        if (e != null) e.event("trace_stop", "");
+        TraceLog d = displayLog;
+        displayLog = null; // the decoder stops writing first
+        if (frameLog != null) frameLog.close();
+        if (downlinkLog != null) downlinkLog.close();
+        if (d != null) d.close();
+        if (e != null) e.close();
+        frameLog = null;
+        downlinkLog = null;
+        eventLog = null;
+        traceLabel = null;
+    }
+
+    /** Where the decoder logs frames shown on screen while tracing, else null. */
+    TraceLog displayLog() {
+        return displayLog;
+    }
+
+    private void traceSent(int type, int bytes) {
+        TraceLog d = downlinkLog;
+        if (d != null) d.row(System.currentTimeMillis() * 1000, String.valueOf((char) type), bytes);
+    }
+
+    private void traceEvent(String event, String detail) {
+        TraceLog e = eventLog;
+        if (e != null) e.event(event, detail);
+    }
+
     void stop() {
+        stopTrace();
         running = false;
         for (ServerSocket s : servers) closeQuietly(s);
         closeQuietly(glassSocket);
@@ -110,7 +207,7 @@ final class RelayServer {
     RateMeter.Rate sampleIngest() { return ingestMeter.sample(); }
 
     void removeClient(ClientSession c) {
-        clients.remove(c);
+        if (clients.remove(c)) traceEvent("laptop_disconnected", c.describe());
     }
 
     /**
@@ -143,6 +240,11 @@ final class RelayServer {
         glassAddress = address;
         listener.onGlassesChanged(address);
         Log.i(TAG, "glasses connected from " + address);
+        traceEvent("glasses_connected", address);
+        String tracing = traceLabel;
+        if (tracing != null) control.execute(() -> sendTraceStart(tracing)); // (re)connected mid-run
+        control.execute(this::sendOptions); // BONUS-PartD: the glasses start with both options off
+        String endReason = "closed";
         int lastSeq = -1;
         try {
             DataInputStream in = new DataInputStream(new BufferedInputStream(s.getInputStream(), 256 * 1024));
@@ -154,6 +256,7 @@ final class RelayServer {
                         hello = p;
                         streamInfo = StreamInfo.fromHello(p);
                         Log.i(TAG, "stream " + streamInfo);
+                        traceEvent("stream_info", streamInfo.toString());
                         listener.onStreamInfo(streamInfo);
                         for (ClientSession c : clients) c.offer(p);
                         break;
@@ -166,6 +269,14 @@ final class RelayServer {
                         sendPong(p.wallClockUs, System.currentTimeMillis() * 1000);
                         break;
                     case Protocol.TYPE_FRAME:
+                        TraceLog fl = frameLog;
+                        if (fl != null) {
+                            long now = System.currentTimeMillis() * 1000;
+                            fl.row(now, p.seq, p.isKeyFrame() ? 1 : 0, p.payload.length, p.ptsUs, p.wallClockUs,
+                                    p.isClockSynced() ? 1 : 0,
+                                    p.isClockSynced() ? String.format(java.util.Locale.US, "%.1f",
+                                            (now - p.wallClockUs) / 1000.0) : "");
+                        }
                         framesIn.incrementAndGet();
                         if (lastSeq >= 0 && p.seq > lastSeq + 1) seqGaps.addAndGet(p.seq - lastSeq - 1);
                         lastSeq = p.seq;
@@ -178,14 +289,23 @@ final class RelayServer {
                         listener.onFrame(p);
                         for (ClientSession c : clients) c.offer(p);
                         break;
+                    case Protocol.TYPE_TRACE_FILE:
+                        saveGlassesTraceFile(p.payload);
+                        break;
+                    case Protocol.TYPE_TRACE_DONE:
+                        java.util.concurrent.CountDownLatch done = glassesTraceDone;
+                        if (done != null) done.countDown();
+                        break;
                     default:
                         Log.w(TAG, "unknown packet type " + p.type);
                 }
             }
         } catch (IOException e) {
             if (running) Log.i(TAG, "glasses " + address + " disconnected: " + e.getMessage());
+            endReason = String.valueOf(e.getMessage());
         } finally {
             closeQuietly(s);
+            traceEvent("glasses_disconnected", address + ": " + endReason);
             if (glassSocket == s) {
                 glassSocket = null;
                 glassAddress = null;
@@ -209,9 +329,77 @@ final class RelayServer {
                 OutputStream out = s.getOutputStream();
                 out.write(b);
                 out.flush();
+                traceSent(b, 1);
             } catch (IOException e) {
                 closeQuietly(s);
             }
+        }
+    }
+
+    // ---- BONUS-PartD: Adaptive Bitrate / Age-Based Drops switches ----
+
+    /** Sets the glasses' sender options; sent now if they're connected, else when they connect. */
+    void setOptions(boolean adaptiveBitrate, boolean ageDrops) {
+        this.adaptiveBitrate = adaptiveBitrate;
+        this.ageDrops = ageDrops;
+        traceEvent("options", optionsText());
+        if (running) control.execute(this::sendOptions);
+    }
+
+    String optionsText() {
+        return "adaptive_bitrate=" + (adaptiveBitrate ? "on" : "off") + " age_drops=" + (ageDrops ? "on" : "off");
+    }
+
+    private void sendOptions() {
+        Socket s = glassSocket;
+        if (s == null) return;
+        byte[] msg = Protocol.encodeOptions(adaptiveBitrate, ageDrops);
+        synchronized (this) {
+            try {
+                OutputStream out = s.getOutputStream();
+                out.write(msg);
+                out.flush();
+                traceSent(Protocol.CTRL_OPTIONS, msg.length);
+            } catch (IOException e) {
+                closeQuietly(s);
+            }
+        }
+    }
+
+    private void sendTraceStart(String label) {
+        Socket s = glassSocket;
+        if (s == null || label == null) return;
+        byte[] msg = Protocol.encodeTraceStart(label);
+        synchronized (this) {
+            try {
+                OutputStream out = s.getOutputStream();
+                out.write(msg);
+                out.flush();
+                traceSent(Protocol.CTRL_TRACE_START, msg.length);
+            } catch (IOException e) {
+                closeQuietly(s);
+            }
+        }
+    }
+
+    /** A trace file from the glasses, saved next to the phone's own trace files. */
+    private void saveGlassesTraceFile(byte[] payload) {
+        java.io.File dir = traceDir;
+        int nl = -1;
+        for (int i = 0; i < payload.length; i++) {
+            if (payload[i] == '\n') {
+                nl = i;
+                break;
+            }
+        }
+        if (dir == null || nl <= 0) return;
+        String name = new String(payload, 0, nl, java.nio.charset.StandardCharsets.UTF_8);
+        if (!name.matches("[A-Za-z0-9._-]+")) return; // a plain file name, nothing else
+        try (java.io.FileOutputStream out = new java.io.FileOutputStream(new java.io.File(dir, name))) {
+            out.write(payload, nl + 1, payload.length - nl - 1);
+            Log.i(TAG, "glasses trace file " + name + " (" + (payload.length - nl - 1) + " bytes)");
+        } catch (IOException e) {
+            Log.w(TAG, "could not save glasses trace file " + name, e);
         }
     }
 
@@ -229,6 +417,7 @@ final class RelayServer {
                 OutputStream out = s.getOutputStream();
                 out.write(msg.toByteArray());
                 out.flush();
+                traceSent(Protocol.CTRL_PONG, msg.size());
             } catch (IOException e) {
                 closeQuietly(s);
             }
@@ -246,6 +435,7 @@ final class RelayServer {
                 clients.add(c);
                 c.start();
                 Log.i(TAG, (framed ? "framed" : "raw") + " client " + s.getInetAddress().getHostAddress());
+                traceEvent("laptop_connected", c.describe());
                 requestKeyFrame();
             } catch (IOException e) {
                 if (running) Log.w(TAG, "client accept", e);

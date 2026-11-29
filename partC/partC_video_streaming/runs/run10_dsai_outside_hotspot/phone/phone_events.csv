@@ -1,0 +1,5 @@
+wall_us,event,detail
+1794343460520000,trace_start,run10_dsai_outside_hotspot
+1794343460520000,glasses_already_connected,10.132.111.132
+1794343516274000,glasses_trace_received,
+1794343516275000,trace_stop,

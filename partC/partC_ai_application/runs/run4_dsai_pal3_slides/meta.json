@@ -1,0 +1,41 @@
+{
+  "name": "run4_dsai_pal3_slides",
+  "kind": "ai",
+  "app": "SA-ZL AI Notes",
+  "started_local": "2026-11-18 14:04:38",
+  "started_utc": "2026-11-18T19:04:38Z",
+  "started_ms": 1795028678883,
+  "phone": "Google Pixel 9 Pro (Android 17)",
+  "network_at_start": {
+    "transport": "wifi",
+    "down_kbps_estimate": 47964,
+    "up_kbps_estimate": 8229,
+    "signal_strength": -40,
+    "wifi_rssi_dbm": -40,
+    "wifi_link_mbps": 1200,
+    "wifi_frequency_mhz": 5975
+  },
+  "recorded_by": "SA-ZL Evaluation app (on the phone)",
+  "stopped_local": "2026-11-18 14:06:45",
+  "stopped_utc": "2026-11-18T19:06:45Z",
+  "duration_s": 126.2,
+  "network_at_stop": {
+    "transport": "wifi",
+    "down_kbps_estimate": 47964,
+    "up_kbps_estimate": 8229,
+    "signal_strength": -40,
+    "wifi_rssi_dbm": -40,
+    "wifi_link_mbps": 1200,
+    "wifi_frequency_mhz": 5975
+  },
+  "files": [
+    "phone\/phone_events.csv",
+    "glasses\/glasses_events.csv",
+    "glasses\/glasses_clock.csv",
+    "logs\/glasses_logcat.txt",
+    "phone\/snaps.csv",
+    "logs\/phone_logcat.txt"
+  ],
+  "warnings": [],
+  "headline": "20 snaps (0 voice), 13 skipped, 0 errors"
+}
