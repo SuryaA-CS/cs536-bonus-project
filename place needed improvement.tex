@@ -1,0 +1,65 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.9in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=3pt,topsep=3pt,leftmargin=1.6em}
+\pagestyle{empty}
+\begin{document}
+{\large\bfseries CS536 Bonus Project: Places That Need Improvement}\hfill Nov 29, 2026\\
+Surya Appana, Zecheng Li
+
+This list covers what is still open after the Nov 29 push. It is checked against the project handout and the data in \texttt{partC/}.
+
+\section*{Before the Nov 30 submission}
+\begin{enumerate}
+\item \textbf{Add \texttt{chunyip} as a collaborator.} The repository is private and the only collaborators are the two of us. The handout asks for this, or for making the repository public until grading ends.
+\item \textbf{Submit the one-page summary on Gradescope.} It is \texttt{bonus\_project/submission\_summary.pdf}. Read the demo plan and the Part D wording once more before submitting.
+\item \textbf{Check the ``pause'' control.} The handout says the app should be controlled at runtime with start, stop and pause. We have start, end and continue session, and the auto-snap switch, but no explicit pause. Decide what we show for it in the demo.
+\end{enumerate}
+
+\section*{Part C: evaluation data}
+\begin{enumerate}[resume]
+\item \textbf{The video runs do not cross 5G.} The handout names PAL3.0 and 5G. The phone's hotspot gets its internet from 5G, so the AI hotspot runs are a 5G scenario. But the glasses-to-phone video stays on the hotspot's own Wi-Fi, so no video run measures a 5G link. Say this plainly in the report.
+\item \textbf{Two video scenarios have only 9 successful runs.} \texttt{dsai\_inside\_pal3} and \texttt{dsai\_outside\_hotspot} each have one run where no video reached the phone. The handout asks for 10+ runs per scenario; one or two more runs each would close this.
+\item \textbf{The AI KPIs are latency only, and every snapshot is an auto-snap.} No recorded run has a tap or a voice request. The handout asks for app-specific KPIs on user experience. We could add:
+  \begin{itemize}
+  \item slide-check accuracy (wrongly skipped or repeated slides), using the counts already written in each run's \texttt{notes.txt};
+  \item a few runs with manual taps and voice questions.
+  \end{itemize}
+\item \textbf{Negative latencies in the outdoor hotspot runs} (down to $-344$~ms). They come from clock-offset error. Filter them or explain them in the report.
+\item \textbf{The phone-to-laptop hop is not measured.} All metrics are between the glasses and the phone. This is fine if the report says so.
+\end{enumerate}
+
+\section*{Part D: enhancements (the weakest part)}
+\begin{enumerate}[resume]
+\item \textbf{The video enhancement does not look better than the baseline.} Same place (DSAI outdoors, hotspot), Part C on Nov 10 against Part D on Nov 19:
+
+  \begin{tabular}{lrr}
+  \toprule
+  Metric & Part C & Part D\\
+  \midrule
+  p95 latency, all frames & 405 ms & 209 ms\\
+  Frame rate (median) & 30 fps & 23.7 fps\\
+  Stalled share of time (median) & 0.06 & 0.24\\
+  Disconnects per run (median) & 0 & 2\\
+  Failed runs & 1 of 10 & 2 of 11\\
+  \bottomrule
+  \end{tabular}
+
+  Only the latency tail improved. The two sets were recorded nine days apart, and the signal was weak on the Part D day, so this is not a controlled comparison. Fix: on one day at one place, alternate the switches on and off, 5 runs each.
+\item \textbf{The video Part D runs do not record which switches were on.} \texttt{part\_d\_options} is empty in all 11 \texttt{meta.json} files. Start new runs from the Evaluation app so the options are saved.
+\item \textbf{The AI enhancement changed four things at once} (Sonnet instead of Opus, threads, compress, smooth text). The median snapshot-to-first-word time fell from 2.83~s to 1.97~s, but we cannot say which switch did it. Claude's own time to first text did not improve; the gain is in the upload and in the display on the glasses. Fix: a few runs with one switch on at a time.
+\item \textbf{Two of the ten AI Part D runs have no snapshots} (\texttt{run2} and \texttt{run4}), so only 8 have data. Three of the ten baseline runs are from Nov 2 and have no recorded options.
+\end{enumerate}
+
+\section*{For Dec 4}
+\begin{enumerate}[resume]
+\item \textbf{The final report is not started.} 4--6 pages, \texttt{[sigconf,10pt]acmart}, with the evaluation and the enhancements shown in text and figures. The \texttt{summary.md} tables and the figures in the \texttt{compare\_*} folders under \texttt{partC/} are ready to use.
+\end{enumerate}
+
+If there is time for only one round of new runs, item 9 matters most, because it decides what we can claim for Part D.
+\end{document}
