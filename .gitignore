@@ -1,0 +1,4 @@
+# Python bytecode (was covered by the course repo's root .gitignore)
+__pycache__/
+# Claude Code session files
+.claude/
