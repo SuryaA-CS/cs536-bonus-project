@@ -230,11 +230,20 @@ switch on.
 
 ### Status
 
-Built and unit tested on the laptop (`./gradlew :protocol:test`: `BitrateControllerTest`, and the
-options message in `ProtocolTest`); **not yet tested on the glasses**. Things to check there: that
-the glasses' encoder (`OMX.sprd.h264.encoder`) honours bitrate changes while running (the glasses'
-`sent` kbps and the phone's `in` kbps should follow the target), and that `adb logcat -s
-SGS.GlassStreamer` shows `options: ...`, `bitrate ... kbps (...)` lines when the link degrades.
+Unit tested on the laptop (`./gradlew :protocol:test`: `BitrateControllerTest`, and the options
+message in `ProtocolTest`) and run in the field on the glasses: 11 runs outdoors at DSAI on the
+phone's hotspot, on 2026-11-19 (`partC/partC_video_streaming/runs/run*_partD_dsai_out_hotspot`).
+In the 8 of those runs that have the glasses' trace, the encoder target bitrate moved (run means
+1134 to 1716 kbps, against the fixed 2000 kbps) and frames were dropped for age (0 to 153 per
+run). The comparison with the Part C runs at the same place is in
+`partC/partC_video_streaming/analysis/compare_dsai_outside_hotspot_vs_partD_dsai_out_hotspot/`.
+
+What that comparison shows, and what it does not: the latency tail is shorter (p95 capture → phone
+over all frames 209 ms against 405 ms), but the Part D runs also have a lower frame rate (median
+23.7 against 30 fps) and more disconnects (median 2 per run against 0). The two sets were recorded
+nine days apart (2026-11-10 and 2026-11-19), and the Part D runs' `meta.json` does not record
+which switches were on, so this is not a controlled on/off comparison. Runs with the switches on
+and off on the same day at the same place are still to do.
 
 ## Networks where the glasses can't find the phone (PAL3.0)
 

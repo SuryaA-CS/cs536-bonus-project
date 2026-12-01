@@ -305,12 +305,23 @@ change.
 
 ### Status
 
-Built (and the existing unit tests pass) on the laptop; **not yet tested on the phone and glasses
-or against the live API**. Things to check there: `adb logcat -s SGAI.NoteTaker` shows lines like
-`Sonnet 5.5, thread continue, 1 photo(s) ...` (a `thread ... refused` line or `unthreaded` means
-the API didn't take the thread), and `adb logcat -s SGAI.Compress SGAI.GlassActivity` on the
-glasses shows `compressed 160 -> 60 KB (1024x768) in ... ms`. Message threads are an Anthropic beta;
-if the account can't use them the app falls back to sending the whole conversation.
+Run in the field on the phone and the glasses against the live API: 10 runs on home Wi-Fi on
+2026-11-19 with all four switches on (Sonnet 5.5, threads, compress, smooth;
+`partC/partC_ai_application/runs/run*_partD_home_wifi`). Two of them recorded no snapshots, so 8
+have data. In those, every request that reached Claude used Sonnet 5.5 and either created or
+continued a thread (27 created, 49 continued, none replayed or unthreaded), and the photos were
+uploaded at a median 34 KB (about 100 KB in the Part C runs).
+
+Compared with the Part C runs on the same network
+(`partC/partC_ai_application/analysis/compare_home_wifi_slides_vs_partD_home_wifi/`), the median
+snapshot → first word fell from 2.83 s to 1.97 s. By stage: upload 245 → 91 ms, phone → first
+word on the glasses 505 → 119 ms, while Claude's time to first text did not improve (1127 →
+1253 ms). All four switches were changed together, so the runs do not show each switch's own
+effect; runs with one switch on at a time are still to do. Three of the ten baseline runs are
+from 2026-11-02, before the options were recorded in `meta.json`.
+
+Message threads are an Anthropic beta; if the account can't use them the app falls back to
+sending the whole conversation.
 
 ## Networks where the glasses can't find the phone (PAL3.0)
 

@@ -1,0 +1,28 @@
+metric,unit,DSAI hotspot median,DSAI PAL3.0 median,Home Wi-Fi median,DSAI hotspot mean,DSAI PAL3.0 mean,Home Wi-Fi mean,DSAI hotspot p95,DSAI PAL3.0 p95,Home Wi-Fi p95,DSAI hotspot n,DSAI PAL3.0 n,Home Wi-Fi n
+Runs,count,10,10,10,,,,,,,10,10,10
+Snapshots + voice requests,count,168,225,214,,,,,,,10,10,10
+Snapshot → first word on the glasses (manual + auto) (all snaps),ms,2941.0,1911.0,2828.0,3493.2706,2021.8876,2592.0,6858.8,2714.0,3422.6,85,89,89
+Manual snapshot → first word (all snaps),ms,,,,,,,,,,0,0,0
+Auto snapshot → first word (all snaps),ms,2941.0,1911.0,2828.0,3493.2706,2021.8876,2592.0,6858.8,2714.0,3422.6,85,89,89
+Recording end → first word (voice requests) (all snaps),ms,,,,,,,,,,0,0,0
+Stage: capture (trigger → photo) (all snaps),ms,189.5,184.0,186.0,191.4643,186.9778,187.9906,209.65,202.8,206.0,168,225,212
+Stage: compress on the glasses (Part D) (all snaps),ms,,,,,,,,,,0,0,0
+Stage: upload to the phone (all snaps),ms,333.5,147.0,244.75,581.6909,153.6489,267.4587,2047.1,225.6,456.8625,165,225,212
+Stage: slide check (OCR) (all snaps),ms,260.0,231.0,265.5,263.5152,232.5111,269.8066,361.2,304.6,360.7,165,225,212
+Stage: transcription (recording end → words) (all snaps),ms,,,,,,,,,,0,0,0
+Stage: Claude (incl. queue) → first text (all snaps),ms,1805.0,1214.0,1127.0,2109.9529,1334.5169,1241.4944,4026.8,2146.4,2251.8,85,89,89
+Stage: phone → first word on glasses (all snaps),ms,123.75,80.0,504.5,316.2794,102.5449,616.9354,1007.5,246.0,1539.9,85,89,89
+Snapshot → first word (median per run),ms,2963.5,1960.0,2864.5,3110.2,1950.5,2617.65,4528.35,2443.75,3049.25,10,10,10
+Snapshot → first word (p95 per run),ms,5159.025,2648.325,3202.9,5542.95,2725.24,3428.575,8711.99,3249.245,4787.58,10,10,10
+Recording end → first word (median per run),ms,,,,,,,,,,0,0,0
+Claude time to first token (median per run),ms,1873.75,999.5,924.5,1788.75,1074.9,976.95,2592.175,1388.7,1193.95,10,10,10
+Upload glasses → phone (median per run),ms,314.75,148.5,274.625,347.375,148.25,247.2,509.0,168.55,320.8375,10,10,10
+Photo size as uploaded (median per run; Part D compress),KB,79.3774,127.2466,101.5901,79.2071,126.5431,104.3228,81.0318,135.0817,117.0653,10,10,10
+Compress on the glasses (median per run; Part D),ms,,,,,,,,,,0,0,0
+Phone → first word on glasses (median per run),ms,90.25,73.0,861.5,117.775,83.25,714.0,201.15,121.625,1261.3125,10,10,10
+Snaps per run,count,17.0,22.5,21.0,16.8,22.5,21.4,21.1,27.2,24.1,10,10,10
+Snaps skipped by the slide check,count,8.0,13.0,12.0,7.9,13.6,12.3,12.1,17.2,16.1,10,10,10
+Failed snaps / voice requests,count,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,10,10,10
+Error rate (of snaps sent to Claude),fraction,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,10,10,10
+Claude cost per run,USD,0.1879,0.2204,0.2128,0.1801,0.2253,0.2252,0.2266,0.2964,0.3132,10,10,10
+Photos uploaded per Claude request (median per run),KB,,946.75,732.5,,974.4,806.3571,,1186.25,1169.5,0,10,7

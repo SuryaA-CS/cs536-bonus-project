@@ -1,0 +1,75 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.5in,top=0.4in,bottom=0.4in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\setlist{nosep,leftmargin=1.2em}
+\linespread{0.94}\pagestyle{empty}
+\begin{document}
+{\large\bfseries CS536 Bonus Project: Submission Summary}\hfill Nov 30, 2026\\
+Surya Appana, Zecheng Li
+
+\textbf{(1) What we have done.} We did all of Parts A--D on the INMO Air2 with a Pixel 9 Pro and a laptop.
+
+\textbf{Part A, live streaming} (\texttt{smartglass-stream/}, tag \texttt{BONUS-PartA}). The glasses send their camera as H.264 (2~Mbps, 30~fps) over Wi-Fi to our phone app, which shows it and relays it to the laptop (our Python client).
+
+\textbf{Part B, AI application} (\texttt{ai-application/}, tag \texttt{BONUS-PartB}). ``AI Notes'' takes lecture notes. The glasses take a photo of a slide (automatically when the view is steady), the phone checks that it is a new slide and sends it to Claude, and the notes stream back onto the glasses. Settings (model and the Part D switches) are on the phone app's home screen; a session can be started, ended and continued from the phone, and auto-snap can be turned off during a session.
+
+\textbf{Part C, evaluation in the wild} (\texttt{partC/}, tag \texttt{BONUS-PartC}). We wrote a phone app that records each run, and scripts that compute the metrics and plot them. All raw traces are in the git repo.
+\begin{itemize}
+\item Video: 4 scenarios, 10 runs each, 50.5 min in total:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item DSAI indoors on the phone's hotspot (Google Fi cellular)
+\item DSAI indoors on PAL3.0
+\item DSAI outdoors on the hotspot (Google Fi cellular)
+\item home Wi-Fi
+\end{enumerate}
+Metrics: uplink and downlink throughput, capture-to-phone and capture-to-display latency, RFC~3550 jitter, stalls (gaps of 200~ms or more), dropped frames, disconnects and failed runs.
+\item AI Notes: 3 scenarios, 10 runs each, 64.2 min in total:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item DSAI hotspot (Google Fi cellular)
+\item DSAI PAL3.0
+\item home Wi-Fi
+\end{enumerate}
+KPIs: time from snapshot to the first word on the glasses, the time of each stage (capture, upload, slide check, Claude, display), snapshots skipped by the slide check, error rate, and cost per run.
+\item \textbf{Main results:}
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \textbf{Video is steady indoors:} median latency 48--57~ms, at most 0.3 stalls/min on the hotspot and at home.
+\item \textbf{Video is worst outdoors on the hotspot:} median 12.8 stalls/min, jitter 23~ms against 6--12~ms elsewhere.
+\item \textbf{AI Notes shows the first word in about 2--3~s:} the median snapshot-to-first-word time is 1.9~s on PAL3.0, 2.8~s at home and 2.9~s on the hotspot (5G). Waiting for Claude is the largest stage, and no request failed.
+\item \textbf{Two of the 40 video runs have no video data} and are left out of the statistics. In one (PAL3.0 indoors, 33~s) the glasses never connected to the phone. In the other (outdoors on the hotspot) the trace files are empty, although the recording script's summary line shows a working stream (2.2~Mbps, 57~ms latency); this is a lost trace, not a stream failure.
+\end{enumerate}
+\end{itemize}
+
+\textbf{Part D, enhancements} (switches in both apps, tag \texttt{BONUS-PartD}).
+\begin{itemize}
+\item AI Notes: a faster model (Sonnet 5.5), message threads (send only the new photo), photo compression on the glasses, and smooth text display. 10 runs on home Wi-Fi with all four on (8 with data):
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \textbf{The first word arrives sooner:} the median snapshot-to-first-word time fell from 2.83~s to 1.97~s.
+\item \textbf{The gain is in the upload and the display:} upload 245 to 91~ms (photos 34~KB instead of about 100~KB), display on the glasses 505 to 119~ms.
+\item \textbf{Claude's own time to first text did not improve.}
+\item \textbf{The four switches were changed together,} so we cannot yet say what each one contributes.
+\end{enumerate}
+\item Video: adaptive bitrate and age-based frame drops on the glasses. 11 runs outdoors on the hotspot:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em]
+\item \textbf{The latency tail is shorter than in Part C:} p95 over all frames 209~ms against 405~ms.
+\item \textbf{The frame rate is lower and there are more disconnects:} median 23.7 against 30~fps, and median 2 disconnects per run against 0.
+\item \textbf{The last two runs failed:} the glasses never connected to the phone. By then the phone had moved from cellular to a weak Wi-Fi signal ($-82$~dBm), so the hotspot link to the glasses was probably gone; we did not log the glasses side.
+\item \textbf{This is not a controlled comparison:} the two sets were recorded nine days apart, and we do not claim that the video enhancement improves the stream overall.
+\end{enumerate}
+\end{itemize}
+
+\textbf{Limits we know about.} The phone's hotspot gets its internet from 5G cellular, so on the hotspot AI Notes' requests to Claude go over 5G. The glasses-to-phone video stays on the hotspot's own Wi-Fi, so the video runs do not measure the 5G link itself. All recorded AI runs used auto-snap only (no tap or voice request). We did not measure the phone-to-laptop hop.
+
+\textbf{(2) What the in-class presentation and demo will cover.}
+\begin{itemize}
+\item \emph{Demo, Part A:} live video from the glasses on the phone and on the laptop, with the stats overlay.
+\item \emph{Demo, Part B:} two screens, one with a CS536 slide and one with what the glasses display; the glasses snap the slide and the notes stream onto them. If time allows, a voice question.
+\item \emph{Demo, Part D (optional):} AI Notes with the Part D switches on.
+\item \emph{Presentation (if needed and if there is enough time, 10 min):} the design of the two apps; how we measure (the evaluation app, clock sync between the glasses and the phone, the metrics); Part C results per scenario in figures; the two Part D enhancements with their results, including the video result above; and the limits listed here.
+\end{itemize}
+The full report (4--6 pages, ACM \texttt{sigconf}) will follow by Dec 4.
+\end{document}
