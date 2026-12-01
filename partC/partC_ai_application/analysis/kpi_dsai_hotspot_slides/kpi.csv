@@ -1,0 +1,12 @@
+run,skipped,repeated,used,notes
+run10_dsai_hotspot_slides,0,0,1,"10s per slide, 2min, 2 go backs, 0 skipped 0 repeats"
+run1_dsai_hotspot_slides,0,1,1,"10s per slide, 2 go-backs, 2 min total, 0 skipped slides, 1 repeated note"
+run1_partD_dsai_hotspot_slides,,,0,
+run2_dsai_hotspot_slides,0,1,1,"10s per slide, 2:10 minutes, 2 go backs, 0 skipped slides, 1 repeated"
+run3_dsai_hotspot_slides,0,0,1,"10s per slide, 2min, 2 go backs, 0 skipped and 0 repeats"
+run4_dsai_hotspot_slides,0,0,1,"10s per slide, 2min, 2 go backs, 0 skips and 0 repeats"
+run5_dsai_hotspot_slides,0,1,1,"10s per slide, 2min, 2 go backs, 0 skipped, 1 repeat"
+run6_dsai_hotspot_slides,3,0,1,"10s per slide, 2min, 2 go backs, 3 skipped, 0 repeats"
+run7_dsai_hotspot_slides,1,1,1,"10s per slide, 2 min, 2 go backs, 1 skipped, 1 repeat"
+run8_dsai_hotspot_slides,0,0,1,"10s per slide, 2 min, 2 go backs, 0 skipped and 0 repeats"
+run9_dsai_hotspot_slides,0,0,1,"10s per slide, 2 min, 2 go backs, 0 skipped, 0 repeats"

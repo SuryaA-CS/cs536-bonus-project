@@ -1,0 +1,11 @@
+run,skipped,repeated,used,notes
+run10_home_wifi_slides,0,0,1,"10s per slide, 2min, 3 go backs, 0 skipped, 0 repeated"
+run1_home_wifi_slides,2,1,1,"10s per slide, 2:21 min, 2 go backs, 2 skipped, 1 repeat"
+run2_home_wifi_slides,0,0,1,"10s per slide, 2min, 2 go backs, 0 skipped and 0 repeats"
+run3_home_wifi_slides,,,0,
+run4_home_wifi_slides,1,0,1,"10s per slide, 2min, 3 go backs, 1 skipped, 0 repeated"
+run5_home_wifi_slides,0,0,1,"10s per slide, 2min, 3 go backs, 0 skipped, 0 repeated"
+run6_home_wifi_slides,0,0,1,"10s per slide, 2min, 3 go backs, 0 skipped, 0 repeated"
+run7_home_wifi_slides,0,0,1,"10s per slide, 2min, 3 go backs, 0 skipped, 0 repeated"
+run8_home_wifi_slides,2,0,1,"10s per slide, 2min, 3 go backs, 2 skipped, 0 repeated"
+run9_home_wifi_slides,0,0,1,"10s per slide, 2min, 3 go backs, 0 skipped, 0 repeated"
