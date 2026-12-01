@@ -19,8 +19,8 @@ partC/
     analysis/                     aggregate_<regex>/ and compare_<regex>_vs_<regex>/
   partC_ai_application/
     runs/<name>/                  (plus notes.txt)
-    scripts/
-    analysis/
+    scripts/                      the same four, plus plot_kpi.py
+    analysis/                     aggregate_<regex>/, compare_.../ and kpi_<regex>/
 ```
 
 ## Setup (once, with the laptop)
@@ -139,7 +139,7 @@ ping/pong clock sync.
 | `glasses/glasses_clock.csv` | ping/pong clock-sync samples between the glasses and the phone |
 | `phone/phone_events.csv` | phone clock: snapshot received, slide check, first text from Claude sent to the glasses, done; voice transcribed / submitted |
 | `phone/snaps.csv` | the run's snaps from the SA-ZL AI Notes database (trigger, kind, status, Claude's time to first token, tokens), and for each request: model, thread mode (`off`, `create`, `continue`, `replay`, `unthreaded`), photos sent and their size in KB |
-| `notes.txt` | your notes from the phone |
+| `notes.txt` | your notes from the phone. Include the user-experience counts as `<n> skipped` and `<n> repeated` (e.g. "10s per slide, 2 min, 3 go backs, 1 skipped, 0 repeats"): `plot_kpi.py` reads them |
 | `logs/phone_logcat.txt`, `logs/glasses_logcat.txt` | SA-ZL AI Notes' own log during the run, on the phone and on the glasses (the glasses' log is capped at the last 400 000 characters) |
 | `meta.json`, `metrics.json` | as above |
 
@@ -171,7 +171,8 @@ The glasses keep their trace in memory and send it to the phone when the run's s
 
 ## Plots
 
-Both `partC_video_streaming/` and `partC_ai_application/` have the same three scripts. The
+Both `partC_video_streaming/` and `partC_ai_application/` have the same three scripts
+(`partC_ai_application/` also has `plot_kpi.py`, see [AI application KPIs](#ai-application-kpis-skipped-and-repeated-slides)). The
 commands below are run from inside one of those folders. From anywhere else, give the script's
 path instead, e.g. `uv run partC/partC_ai_application/scripts/plot_run.py <run-name>` from
 `bonus_project/`. A run can be given by its name or its folder path; output always goes to that
@@ -196,6 +197,40 @@ folder; aggregate and comparison output goes to `analysis/`.
 | `plot_compare.py` | one figure per metric (a box per group, one dot per run), CDF overlays for latency (uplink, playback, downlink), throughput (uplink, downlink) and gaps, `overview.png`, `summary.md/csv` | one figure per latency (CDF overlay plus boxes), one per per-run metric, stage comparison, `summary.md/csv` |
 
 `summary.md` tables paste straight into the write-up.
+
+### AI application KPIs: skipped and repeated slides
+
+Two user-experience KPIs are counted by hand during each AI run and typed into the run's notes
+when it stops:
+- **# skipped**: slides shown during the run that never got notes on the glasses.
+- **# repeated**: slides that got notes twice (e.g. a slide the lecturer went back to, noted again).
+
+`plot_kpi.py` reads `notes.txt` of every run whose name matches a regex, parses the two counts
+(it accepts "2 skipped", "0 skips", "1 repeat", "0 repeats", "1 repeated note", ...), and plots the
+average per run. Runs whose notes don't give both counts (empty, "N/A") are left out and listed.
+Run from `partC_ai_application/`:
+
+```bash
+uv run scripts/plot_kpi.py "dsai_hotspot_slides"   # -> analysis/kpi_dsai_hotspot_slides/
+uv run scripts/plot_kpi.py "dsai_pal3_slides"      # -> analysis/kpi_dsai_pal3_slides/
+uv run scripts/plot_kpi.py "home_wifi_slides"      # -> analysis/kpi_home_wifi_slides/
+uv run scripts/plot_kpi.py "partD_home_wifi"       # -> analysis/kpi_partD_home_wifi/
+```
+
+Each `analysis/kpi_<regex>/` folder holds:
+- `kpi_bar.png`: a bar chart of the average # skipped and average # repeated per run. Every
+  chart uses the same 0–1 scale unless a mean is higher, so scenarios can be compared side by side.
+- `kpi.csv`: each run's parsed counts, whether it was used, and its notes.
+- `kpi_summary.md`: the runs used and left out, and the mean, min, max and total of each count.
+
+Results (10 s per slide, about 2 min per run):
+
+| Scenario | Runs used | Avg # skipped | Avg # repeated | Left out |
+|---|---|---|---|---|
+| `dsai_hotspot_slides` (5G hotspot, DSAI) | 10 | 0.40 | 0.40 | `run1_partD_dsai_hotspot_slides` (also matches the pattern; no counts) |
+| `dsai_pal3_slides` (PAL3.0, DSAI) | 10 | 0.80 | 0.20 | none |
+| `home_wifi_slides` (home Wi-Fi) | 9 | 0.56 | 0.11 | `run3_home_wifi_slides` (no `notes.txt`) |
+| `partD_home_wifi` (Part D: Sonnet 5.5, threads, Compress, Smooth text) | 8 | 0.12 | 0.00 | `run2_partD_home_wifi`, `run4_partD_home_wifi` (glasses never connected; "N/A") |
 
 ## Comparing networks (PAL3.0 vs 5G)
 
